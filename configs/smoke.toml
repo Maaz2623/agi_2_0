@@ -1,0 +1,8 @@
+experiment_id = "E0001_runner_smoke"
+ hypothesis = "The experiment runner records a seeded callable result and metrics without model code."
+callable = "agi_lab.examples:smoke"
+seed = 17
+output_root = "runs"
+
+[parameters]
+draws = 8

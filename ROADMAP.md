@@ -1,0 +1,48 @@
+# Roadmap
+
+Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestone 1 is evidence complete for CPU development. GPU needs are assessed per milestone below; Colab is the planned option if a later training workload demonstrates a need.
+
+## Milestone 0 — Clean research project and governance
+
+**Status:** In progress.  
+**Exit criteria:** A new contributor can set up the project, run a smoke experiment, locate the current architecture and roadmap, and understand how results are recorded.
+
+Planned work: initialize clean version control and Python packaging; document the CPU workflow; establish data/license/privacy conventions; define experiment IDs, artifact layout, and mechanism decision process. The original project remains read-only.
+
+**Evidence:** The project installs with `pip install -e ".[dev,profile]"`; the CLI smoke run and setup docs are present. Git/version-control practices remain to be initialized and documented before Milestone 0 can close.
+
+## Milestone 1 — Experimental foundation
+
+**Status:** Evidence complete.  
+**Exit criteria:** Reproducible experiments with automatic records, independently testable components, and supported CPU execution.
+
+Planned work: configuration validation, seed control, run metadata, structured metrics/logging, benchmark interfaces, component tests, and CPU/RAM profiling. GPU execution is outside the current project scope. A smoke experiment validates the runner only; it does not imply neural or language-learning capability.
+
+**Evidence:** Eight automated checks pass on Windows / Python 3.13.4 after package installation. The integrated CLI smoke run produced a completed JSON run record and metric stream with psutil CPU/RAM sampling active. The generic benchmark aggregation and failure-record checks passed. The scale check completed 256 independent run records and 65,536 metric events. See `experiments/E0001_foundation_validation.md`.
+
+## Later milestones
+
+Milestones 2–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
+
+## Compute need by milestone
+
+The active plan is CPU-only. These are workload expectations, not claims that every planned experiment will fit a particular runtime. We will measure elapsed time and memory and revisit compute only when an actual experiment exceeds the local budget.
+
+| Milestone | GPU needed? | CPU plan |
+|---|---|---|
+| 0 — Project and governance | No | Setup, documentation, and smoke run on the workstation. |
+| 1 — Experimental foundation | No | Runner, profiling, benchmarks, and large infrastructure tests run on CPU. |
+| 2 — Neural computation | No for initial work | Small and medium populations and neuron comparisons on CPU; report limits if scale becomes impractical. |
+| 3 — Synaptic learning | No for initial work | Controlled learning-rule experiments on CPU; prioritize interpretable comparisons over large simulation size. |
+| 4 — Credit assignment | No for initial work | Small delayed-learning tasks on CPU. |
+| 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |
+| 6 — Temporal processing | No for initial work | CPU sequence and context experiments at measured sizes. |
+| 7 — Memory and consolidation | No for initial work | CPU retrieval, retention, and interference experiments. |
+| 8 — Concept formation | No for initial work | CPU experiments on structured, held-out examples. |
+| 9 — Causal and predictive learning | No for initial work | CPU controlled environments and intervention tests. |
+| 10 — Language data and input pipeline | No | CPU data validation, deduplication, manifests, and token counts. |
+| 11 — Native language modeling | Tiny pilots: no; useful scale: likely | Start with small CPU pilots. If measured training time or memory blocks the planned scale, move training runs to Colab as agreed. |
+| 12 — Generation and continual learning | Tiny models: no; larger evaluations: likely | Develop and debug on CPU; use Colab when the model size or evaluation volume exceeds local limits. |
+| 13 — Integrated architecture and scaling | Likely for practical scaling | Keep CPU tests for components and small comparisons; use Colab for larger scaling steps if pilots justify them. |
+
+We will make a fresh compute recommendation at each milestone using actual parameter count, data volume, runtime, peak RAM, and experiment budget. Colab is not required before that evidence.

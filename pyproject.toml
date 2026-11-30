@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agi-lab"
+version = "0.1.0"
+description = "Reproducible research experiment foundation for AGI-LAB 2.0"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Research project; see repository license policy before redistribution." }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+profile = ["psutil>=5.9"]
+
+[project.scripts]
+agi-lab = "agi_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
