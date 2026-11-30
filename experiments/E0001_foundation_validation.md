@@ -3,7 +3,7 @@
 ## Status and metadata
 - Status: complete (infrastructure validation only)
 - Date: 2026-12-01
-- Code revision: Git is not initialized; the runner records a SHA-256 source snapshot.
+- Code revision: This run predates Git initialization and records a SHA-256 source snapshot. The project now has Git revision `3c8812c`.
 - Purpose: verify the Milestone 1 runner, not a neural learning claim.
 
 ## Research question and hypothesis
@@ -18,7 +18,7 @@
 - Cost tracked: wall duration per run and process CPU/RAM when optional `psutil` is installed.
 
 ## Reproduction
-- Environment: Windows workstation, Python 3.13.4, pytest 8.4.2, psutil 7.2.2, Intel64 Family 6 Model 142, 8 logical CPUs. No Git repository is initialized; GPU support is outside the CPU-only scope.
+- Environment: Windows workstation, Python 3.13.4, pytest 8.4.2, psutil 7.2.2, Intel64 Family 6 Model 142, 8 logical CPUs. Git repository initialized after this run; GPU support is outside the CPU-only scope.
 - Install command: `python -m pip install -e ".[dev,profile]"` — completed successfully; pytest was already installed and psutil was added.
 - Exact test command: `python -m pytest -q`
 - Exact CLI command: `agi-lab run configs/smoke.toml`
@@ -28,5 +28,5 @@
 ## Results and interpretation
 - Demonstrated: configuration, seed setup, metric event writing, run record writing, environment capture, manifest hashing, experiment and benchmark failure records, CLI integration, benchmark aggregation by metric and named slice, baseline comparison, and batch stress path work in the local source-tree execution.
 - Not demonstrated: exact whole-run determinism (timestamps and run IDs intentionally vary), neural activity, plasticity, learning, or language behavior.
-- Limitations: scale test is an infrastructure stress check relative to future training workloads. Process sampling depends on optional psutil. Git history is not initialized; runs use a SHA-256 source snapshot for code identity.
+- Limitations: scale test is an infrastructure stress check relative to future training workloads. Process sampling depends on optional psutil. This early run uses a source snapshot because Git had not yet been initialized.
 - Next decision: complete Milestone 0 version-control setup; then begin neural computation only under a separately researched and controlled experiment. Reassess compute needs at each milestone; CPU remains the default and Colab is reserved for training workloads that exceed measured local limits.

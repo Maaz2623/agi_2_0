@@ -2,7 +2,7 @@
 
 ## Planned run record
 
-Each run records a unique experiment/run ID, Git revision and dirty state when available (otherwise a SHA-256 source-tree snapshot), hypothesis, resolved configuration, seed, data manifest/version, start/end time and duration, hardware, OS/runtime/dependency versions, metrics, resource measurements, artifact paths, baseline/ablation links, and errors/exit status. The CLI source path is recorded; shell command text is recorded in the experiment record.
+Each run records a unique experiment/run ID, Git revision and dirty state when available (otherwise a SHA-256 source-tree snapshot), hypothesis, resolved configuration, seed, data manifest/version, start/end time and duration, hardware, OS/runtime/dependency versions, metrics, resource measurements, artifact paths, baseline/ablation links, and errors/exit status. The CLI source path is recorded; shell command text is recorded in the experiment record. See `VERSION_CONTROL.md` for branch and commit conventions.
 
 ## Planned controls
 
@@ -14,4 +14,4 @@ Each run records a unique experiment/run ID, Git revision and dirty state when a
 
 ## Validated local path
 
-On the development workstation, Python 3.13.4 and pytest 8.4.2 were available. Installation completed with `python -m pip install -e ".[dev,profile]"`; pytest 8.4.2 was already present and psutil 7.2.2 was installed. Then `python -m pytest -q` passed all eight tests in 22.84 seconds, including 256 runs and 65,536 metric events. `agi-lab run configs/smoke.toml` completed with process sampling active and wrote a JSON record plus JSONL metrics. GPU measurement is out of scope. Since the folder is not yet a Git repository, runs record a SHA-256 snapshot identifier.
+On the development workstation, Python 3.13.4 and pytest 8.4.2 were available. Installation completed with `python -m pip install -e ".[dev,profile]"`; pytest 8.4.2 was already present and psutil 7.2.2 was installed. Then `python -m pytest -q` passed all eight tests in 22.84 seconds, including 256 runs and 65,536 metric events. `agi-lab run configs/smoke.toml` completed with process sampling active and wrote a JSON record plus JSONL metrics. GPU measurement is out of scope. Future committed runs will record Git revisions; exploratory runs also retain a source snapshot when uncommitted.

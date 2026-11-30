@@ -4,12 +4,12 @@ Statuses: **Planning** means scoped but not implemented; **In progress** means w
 
 ## Milestone 0 — Clean research project and governance
 
-**Status:** In progress.  
+**Status:** Evidence complete.  
 **Exit criteria:** A new contributor can set up the project, run a smoke experiment, locate the current architecture and roadmap, and understand how results are recorded.
 
 Planned work: initialize clean version control and Python packaging; document the CPU workflow; establish data/license/privacy conventions; define experiment IDs, artifact layout, and mechanism decision process. The original project remains read-only.
 
-**Evidence:** The project installs with `pip install -e ".[dev,profile]"`; the CLI smoke run and setup docs are present. Git/version-control practices remain to be initialized and documented before Milestone 0 can close.
+**Evidence:** CPU setup is documented and verified; `pip install -e ".[dev,profile]"` succeeded; the CLI smoke run and result records are present; data/privacy and version-control conventions are documented. Initial commit `3c8812c` is pushed to the supplied `main` branch, and the working tree is clean.
 
 ## Milestone 1 — Experimental foundation
 

@@ -32,6 +32,7 @@ Optional `profile` installs `psutil` for process CPU/RAM sampling. The project i
 - `DECISIONS.md` — accepted and pending decisions.
 - `KNOWN_LIMITATIONS.md`, `FAILED_EXPERIMENTS.md`, `RESEARCH_REGISTER.md` — limitations, negative results, and open research questions.
 - `DATA.md`, `REPRODUCIBILITY.md`, `CPU_ONLY.md` — data governance, repeatability, and CPU setup.
+- `VERSION_CONTROL.md` — branch, commit, and artifact conventions.
 - `experiments/` — self-contained experiment plans and records.
 - `configs/` — version-controlled run configurations.
 - `src/agi_lab/` — configuration, runner, CLI, seeding, environment capture, profiling, and infrastructure smoke target.
