@@ -7,7 +7,7 @@ Statuses: **Planning** means scoped but not implemented; **In progress** means w
 **Status:** Evidence complete.  
 **Exit criteria:** A new contributor can set up the project, run a smoke experiment, locate the current architecture and roadmap, and understand how results are recorded.
 
-Planned work: initialize clean version control and Python packaging; document the CPU workflow; establish data/license/privacy conventions; define experiment IDs, artifact layout, and mechanism decision process. The original project remains read-only.
+Completed work: initialized the Git repository and Python package; documented CPU setup, data/license/privacy conventions, experiment/artifact conventions, and the mechanism decision process. The original AGI-LAB remains a read-only reference.
 
 **Evidence:** CPU setup is documented and verified; `pip install -e ".[dev,profile]"` succeeded; the CLI smoke run and result records are present; data/privacy and version-control conventions are documented. Initial commit `3c8812c` is pushed to the supplied `main` branch, and the working tree is clean.
 
