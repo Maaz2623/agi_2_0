@@ -7,6 +7,8 @@ import json
 
 from agi_lab.config import load_config
 from agi_lab.neural.models import MODEL_NAMES, calibrate_izhikevich_current, lif_reference_current, simulate_population
+from agi_lab.neural.network import make_random_outgoing_graph, simulate_ei_network
+from agi_lab.neural.network_experiment import run_sparse_ei_propagation
 from agi_lab.neural.stimuli import STIMULUS_FAMILIES, make_stimulus
 from agi_lab.runner import run_experiment
 from agi_lab.runtime import normalize_process_cpu_percent
@@ -99,3 +101,47 @@ def test_neural_experiment_runs_through_the_integrated_runner(tmp_path: Path) ->
     assert record["result"]["condition_count"] == 30
     assert record["result"]["condition_failures"] == 0
     assert record["metric_events"] > 100
+
+
+def test_sparse_ei_graph_is_seeded_sparse_and_has_no_self_edges() -> None:
+    first = make_random_outgoing_graph(100, 16, seed=29)
+    second = make_random_outgoing_graph(100, 16, seed=29)
+    assert first.shape == (100, 16)
+    assert np.array_equal(first, second)
+    assert all(source not in first[source] for source in range(100))
+    assert all(np.unique(first[source]).size == 16 for source in range(100))
+
+
+def test_disconnected_ei_control_does_not_recruit_undriven_cells() -> None:
+    graph = make_random_outgoing_graph(1000, 32, seed=11)
+    drive = make_stimulus("step_pulse", steps=600, dt_ms=1.0, seed=11)
+    result = simulate_ei_network(
+        drive, population_size=1000, seed=11, graph=graph, coupling_scale=0.0
+    )
+    assert result["input_spikes"] > 0
+    assert result["downstream_spikes"] == 0
+    assert result["downstream_recruitment_fraction"] == 0.0
+    assert result["finite_failures"] == 0
+
+
+def test_sparse_ei_recurrence_can_propagate_past_direct_input() -> None:
+    graph = make_random_outgoing_graph(1000, 32, seed=11)
+    drive = make_stimulus("step_pulse", steps=1000, dt_ms=1.0, seed=11)
+    result = simulate_ei_network(
+        drive, population_size=1000, seed=11, graph=graph, coupling_scale=1.0
+    )
+    assert result["downstream_spikes"] > 0
+    assert result["downstream_recruitment_fraction"] > 0
+    assert result["finite_failures"] == 0
+    assert result["edge_count"] == 32_000
+
+
+def test_sparse_ei_experiment_runs_through_integrated_runner(tmp_path: Path) -> None:
+    config_path = Path(__file__).resolve().parents[1] / "configs" / "neural_ei_smoke.toml"
+    config = replace(load_config(config_path), output_root=str(tmp_path / "runs"))
+    run_dir = run_experiment(config, config_path=config_path)
+    record = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    assert record["status"] == "completed"
+    assert record["result"]["condition_count"] == 8
+    assert record["result"]["condition_failures"] == 0
+    assert record["metric_events"] == 8 * 13
