@@ -41,6 +41,13 @@ Record accepted decisions with evidence. Proposed choices below are not binding 
 - Trade-offs: crossing conditions increases runtime; a random unstructured fixed-outdegree graph remains a simplified test topology.
 - Date / owner: 2026-12-01 / project
 
+### D-005 — Use 10k/15k/20k as the default exploratory scale sweep
+- Status: accepted per user direction; applies to new exploratory population-scaling comparisons
+- Context and alternatives: E0009 spent 2 h 54 m on 10k/50k/100k populations, yet found no monotonic accuracy benefit across those sizes. Repeating large gaps by default is expensive and gives limited resolution near the low end. A 10k/15k/20k sweep can resolve whether modest capacity increases help while keeping CPU time manageable.
+- Decision: for new exploratory scale sweeps, hold task, experience budget, seeds, methods, and evaluation fixed while comparing 10k, 15k, and 20k populations. Treat this as the working default, not as a replacement for already preregistered protocols or for later experiments whose explicit question requires larger-scale evidence. Report per-size runtime and uncertainty; do not infer general scaling from three nearby sizes.
+- Evidence and limitations: E0009's context-RPE held-out accuracy was 0.383/0.373/0.391 at zero delay and 0.322/0.317/0.320 at 1 s for 10k/50k/100k. This showed no upward trend over that interval, but does not predict the 10k–20k trend or other tasks.
+- Date / owner: 2026-12-01 / project
+
 ## Decision record template
 
 ### D-000 — <title>

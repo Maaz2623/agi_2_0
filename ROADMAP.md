@@ -58,7 +58,7 @@ CPU is the required and validated path. GPU/Colab will be considered only if an 
 | 1 — Experimental foundation | No, unless CPU limits emerge | Runner, profiling, benchmarks, tests, and infrastructure scale checks run on CPU. |
 | 2 — Neural computation | No | Completed CPU population and recurrent-network tests from 1k to 100k units, reporting resource use and high-activity limits. |
 | 3 — Synaptic learning | No for current work | Broad, multi-seed learning-rule experiments on CPU at 10k–100k cells; consider GPU only if measured CPU runtime or memory blocks the planned experiment. |
-| 4 — Credit assignment | No for current work | E0009 preregisters 10k–100k CPU networks, five seeds, three delays, distractor activity, and matched experience budgets. |
+| 4 — Credit assignment | No for current work | E0009's 10k–100k confirmation is complete. For new exploratory population-scaling comparisons, use 10k/15k/20k by default; preserve already preregistered protocols and use larger scales when the research question requires them. |
 | 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |
 | 6 — Temporal processing | No for initial work | CPU sequence and context experiments at measured sizes. |
 | 7 — Memory and consolidation | No for initial work | CPU retrieval, retention, and interference experiments. |
