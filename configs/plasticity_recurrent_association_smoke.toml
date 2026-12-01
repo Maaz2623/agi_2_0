@@ -1,0 +1,29 @@
+experiment_id = "E0005_recurrent_temporal_association_smoke"
+hypothesis = "The recurrent association component runs deterministically, preserves bounded weights, emits activity metrics, and records a completed smoke run."
+callable = "agi_lab.neural.plasticity_network_experiment:run_recurrent_temporal_association"
+seed = 11
+output_root = "runs"
+
+[parameters]
+population_sizes = [1000]
+seeds = [11]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning"]
+out_degree = 16
+event_group_fraction_of_excitatory = 0.05
+training_repetitions = 2
+interference_repetitions = 1
+training_lags_ms = [5.0, 15.0, 25.0]
+learning_rate = 0.01
+tau_ms = 20.0
+initial_weight = 0.35
+weight_min = 0.05
+weight_max = 0.70
+excitatory_weight = 0.35
+inhibitory_weight = 1.4
+inhibitory_gain = 1.0
+coupling_scale = 1.0
+input_current = 6.0
+cue_duration_ms = 15
+recall_duration_ms = 50
+readout_start_ms = 15
+dt_ms = 1.0

@@ -6,7 +6,7 @@ output_root = "runs"
 
 [parameters]
 population_sizes = [10000, 50000, 100000]
-seeds = [11, 23, 47, 71, 101]
+seeds = [101, 211, 307, 401, 503]
 rules = ["pair_stdp", "symmetric_hebb", "no_learning"]
 out_degree = 32
 event_group_fraction_of_excitatory = 0.05
@@ -23,7 +23,7 @@ inhibitory_weight = 1.4
 inhibitory_gain = 1.0
 coupling_scale = 1.0
 input_current = 6.0
-cue_duration_ms = 10
-recall_duration_ms = 80
-readout_start_ms = 10
+cue_duration_ms = 40
+recall_duration_ms = 100
+readout_start_ms = 40
 dt_ms = 1.0
