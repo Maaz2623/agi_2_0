@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Started Milestone 4 on `work/m4-credit-assignment`; researched and preregistered E0009. After correcting the context-action readout, a five-development-seed 10k CPU matrix produced above-chance learning but remained below preregistered margins and conventional baselines. Multiscale confirmation and broader Milestone 4 studies remain pending; see E0009.
 - Audited E0004's actual run: pair-STDP separated the synthetic assigned order groups, but low-noise weights saturated and the scalar held-out timing metric does not demonstrate generalization.
 - Updated the project charter per user direction: CPU is the current required path, experiments should scale broadly within measured local resources, and GPU/Colab is deferred unless CPU becomes a practical blocker. The charter continuation now points to broader Milestone 3 mechanism comparisons.
 - Implemented and completed E0005: 45 recurrent LIF conditions across 10k–100k cells, five seeds, and three mechanisms; pair-STDP reached 1.00 successor accuracy at all sizes and after reverse-cycle interference, matching the transition-frequency baseline. 2.88B neuron-steps, zero numeric failures, 172.44 s, 46.1 MB peak RSS.

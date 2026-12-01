@@ -1,5 +1,9 @@
 # Benchmarks
 
+## E0009 delayed contextual reward (development only)
+
+The initial protocol compares raw reward eligibility, context-RPE eligibility, reward-time activity without a retained trace, REINFORCE, tabular value learning, and no learning on an eight-context/four-action random reward map. After balanced random context-to-action projections and a synaptic-population readout were added, a 10k five-development-seed validation completed 90/90 conditions in 560.22 s with 10.44B neuron-steps, 47.1 MB peak RSS, and zero numerical failures. Held-out accuracy (mean ± sample SD across seeds) at 0/250/1,000 ms: no-learning 0.244±0.045 / 0.244±0.045 / 0.244±0.045; raw eligibility 0.361±0.053 / 0.338±0.035 / 0.295±0.044; context-RPE 0.384±0.055 / 0.336±0.053 / 0.300±0.043; reward-time-only 0.238±0.030 / 0.233±0.046 / 0.242±0.047; REINFORCE 1.000±0 / 0.975±0.056 / 1.000±0; table 1.000±0 / 1.000±0 / 0.975±0.056. Context-RPE is above chance and loses 0.084 from zero to 1,000 ms, but does not beat raw eligibility or conventional baselines by the preregistered margins. These are development-only seeds at 10k; there is no confirmatory or scaling conclusion. Corrected excitatory rate is 5.21 Hz at zero delay and 8.19 Hz with distractor pulses. See [E0009](experiments/E0009_contextual_reward_credit_assignment.md).
+
 ## E0008 online spike-driven association
 
 E0008 completed 105 CPU conditions across 10k/50k/100k E/I LIF networks, five seed-specific transition sources, six mechanisms, and seven method/delay settings; it processed 51.6096B neuron-steps with zero numerical failures in 3,700.90 s wall time and peaked at 48.35 MB RSS. Each seed used 128 training and 128 independent held-out examples. Mean held-out accuracy (five-seed mean ± sample SD) was:

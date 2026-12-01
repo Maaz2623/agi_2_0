@@ -1,6 +1,6 @@
 # Roadmap
 
-Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestones 0–3 are evidence complete for the current CPU-first research foundation. GPU execution is deferred unless measured CPU workloads require it.
+Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestones 0–3 are evidence complete for the current CPU-first research foundation; Milestone 4 is in progress. GPU execution is deferred unless measured CPU workloads require it.
 
 ## Milestone 0 — Clean research project and governance
 
@@ -22,7 +22,7 @@ Completed: configuration validation, seed control, run metadata, structured metr
 
 ## Later milestones
 
-Milestones 4–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
+Milestones 5–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
 
 ## Milestone 2 — Neural computation
 
@@ -40,6 +40,14 @@ E0008 completed the preregistered 105-condition online-spiking sweep over 10k/50
 
 **Scope boundary:** Evidence completion does not mean every mechanism is optimized or validated beyond the tested settings. The frequency-table baseline remains stronger than the online neural learner; delayed reward eligibility failed on E0008; E0008 itself did not measure post-training retention; and no language capability has been demonstrated. Continue these as open research questions under later milestones. E0008's 128 training examples per seed are enough for this mechanism comparison, not a broad generalization claim. See the per-seed methods and limitations in the linked experiment records.
 
+## Milestone 4 — Credit assignment and delayed learning
+
+**Status:** In progress; E0009 preregistered and implemented. Five-development-seed 10k validation shows above-chance learning through 1 s, but context-RPE does not beat raw eligibility or conventional baselines by the preregistered margins. The confirmatory multiscale matrix and complementary delayed-credit comparisons remain outstanding.
+**Exit criteria:** The system learns from delayed outcomes on controlled tasks, and credit-assignment efficiency, stability, and scaling behavior are compared across methods.
+**First study:** E0009 asks whether context-RPE improves local eligibility with delayed outcomes and distractor activity; its random map is hidden. Following balanced random projections and a synaptic-population readout, a five-development-seed 10k validation completed 90/90 conditions (560.22 s, 10.44B neuron-steps, 47.1 MB peak RSS, zero numerical failures). Context-RPE accuracy averaged 0.384/0.336/0.300 at 0/250/1,000 ms, versus raw reward 0.361/0.338/0.295; REINFORCE and table were 0.975–1.000. Hypotheses 1, 3, and 4 are not supported in development; hypothesis 2 is supported at 10k only. The preregistered confirmation covers 10k/50k/100k and five reserved seeds. E0009 tests one pending outcome, not overlapping reward queues; further studies are needed for broader M4 coverage.
+
+**Complementary study:** E0010 is drafted to test fixed random feedback, global reward-time error, local event eligibility, and a hybrid method on a random nonlinear prediction task with overlapping outcomes. It will compare 10k–100k hidden populations against exact-feedback learning. Implementation and results are pending.
+
 ## Compute need by milestone
 
 CPU is the required and validated path. GPU/Colab will be considered only if an experiment's measured CPU runtime or memory blocks the planned work.
@@ -50,7 +58,7 @@ CPU is the required and validated path. GPU/Colab will be considered only if an 
 | 1 — Experimental foundation | No, unless CPU limits emerge | Runner, profiling, benchmarks, tests, and infrastructure scale checks run on CPU. |
 | 2 — Neural computation | No | Completed CPU population and recurrent-network tests from 1k to 100k units, reporting resource use and high-activity limits. |
 | 3 — Synaptic learning | No for current work | Broad, multi-seed learning-rule experiments on CPU at 10k–100k cells; consider GPU only if measured CPU runtime or memory blocks the planned experiment. |
-| 4 — Credit assignment | No for initial work | Small delayed-learning tasks on CPU. |
+| 4 — Credit assignment | No for current work | E0009 preregisters 10k–100k CPU networks, five seeds, three delays, distractor activity, and matched experience budgets. |
 | 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |
 | 6 — Temporal processing | No for initial work | CPU sequence and context experiments at measured sizes. |
 | 7 — Memory and consolidation | No for initial work | CPU retrieval, retention, and interference experiments. |

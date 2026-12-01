@@ -4,7 +4,7 @@ AGI-LAB 2.0 is a research project investigating language learning through biolog
 
 ## Current status
 
-Milestones 0–3 are evidence complete for the current CPU-first research foundation. E0005–E0008 compare STDP, Hebbian learning, reward eligibility, synaptic scaling, and adaptive thresholds on synthetic tasks at 10k–100k CPU scales. E0008 found that online pair-STDP learns random seed-specific associations from network-generated spikes, but remains below the same-data frequency learner; delayed reward eligibility failed on that online task. Synaptic scaling reduced bound saturation, and adaptive thresholds reduced activity with an accuracy trade-off. These are bounded mechanism results, not language capability. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
+Milestones 0–3 are evidence complete for the current CPU-first research foundation. Milestone 4 is in progress. E0009 is preregistered; five 10k development seeds show above-chance local eligibility learning under delay, but context-RPE does not beat raw eligibility or conventional baselines by the preregistered margins. Multiscale confirmatory results are pending. E0005–E0008 compare STDP, Hebbian learning, reward eligibility, synaptic scaling, and adaptive thresholds on synthetic tasks at 10k–100k CPU scales. These are bounded mechanism results, not language capability. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
 
 ## Quick start
 
@@ -17,6 +17,8 @@ python -m pip install -e ".[dev,profile,simulation]"
 agi-lab run configs/smoke.toml
 python -m pytest -q
 ```
+
+For E0009 in Google Colab, use [the Colab notebook](notebooks/E0009_colab.ipynb). Its current simulator is NumPy CPU code; a GPU runtime is detected but does not accelerate the simulation yet.
 
 For a source-tree run without installing the package, set `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH = "src"`) before running `python -m agi_lab.cli run configs/smoke.toml` or `python -m pytest -q`. This path was used in the restricted-network environment. The smoke experiment checks only runner, seed, and metric recording; it does not test learning.
 
