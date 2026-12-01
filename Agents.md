@@ -271,6 +271,6 @@ For every experiment:
 
 ## Current project continuation
 
-Milestones 0–2 are complete for the CPU-first scope; Milestone 3 is in progress. Continue one researched, preregistered experiment at a time. The current next experiment is E0006, a large-scale CPU comparison of reward-modulated STDP with eligibility traces under delayed reward, against E0005 pair-STDP, symmetric Hebbian, and no-learning baselines. Homeostatic stabilization follows as a separate experiment.
+Milestones 0–2 are complete for the CPU-first scope; Milestone 3 is in progress. Continue one researched, preregistered experiment at a time. E0006 showed delayed-reward eligibility can learn the synthetic task, while a transition-frequency table tied it and short-delay weights saturated. E0007 showed slow synaptic scaling can reduce that saturation while preserving task accuracy, with a lower immediate-reward response margin; the table still tied it. Next, investigate activity-dependent rate homeostasis integrated with online spiking-driven plasticity and broader held-out sequences. Keep experiments at large scale within measured local CPU/RAM capacity.
 
 Do not begin implementing the 100-million-parameter model yet. Do not jump to language modeling before the experimental foundation and preceding learning mechanisms have been tested. Keep the original AGI-LAB untouched and use it as a reference library for ideas that must be reproduced and verified.

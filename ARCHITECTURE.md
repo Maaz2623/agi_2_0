@@ -2,7 +2,9 @@
 
 ## Status
 
-Milestones 0–2 are evidence complete for CPU-first development; Milestone 3 is in progress. E0002 characterized candidate units; E0003 measured sparse recurrent E/I propagation; E0004 checked pair-STDP on independent synthetic synapses; E0005 evaluated pair-STDP, symmetric Hebbian, and no-learning conditions in a 10k–100k recurrent sequence task. E0005 is evidence for one synthetic task only; no synaptic learning architecture has been selected.
+Milestones 0–2 are evidence complete for CPU-first development; Milestone 3 is in progress. E0002 characterized candidate units; E0003 measured sparse recurrent E/I propagation; E0004 checked pair-STDP on independent synthetic synapses; E0005 evaluated pair-STDP, symmetric Hebbian, and no-learning controls on a recurrent sequence task; E0006 added reward-modulated STDP with synapse-local eligibility across 0–2 second delays; E0007 compared slow postsynaptic synaptic-sum scaling with eligibility-only learning. These experiments support task learning and reduced task-edge saturation on synthetic sequences only; no synaptic learning architecture has been selected.
+
+E0006's reward eligibility pathway stores per-edge signed traces, decays them exponentially across sequence transitions and the reward delay, applies explicit scalar reward, and clears the trace after each rewarded episode. E0007 adds an optional slow multiplicative normalization of task-specific incoming excitatory sums. It does not yet use measured firing rates for homeostatic control. Both reuse the sparse outgoing-edge table and vectorized CPU LIF cue-recall path. See the [E0006](experiments/E0006_delayed_reward_eligibility.md) and [E0007](experiments/E0007_homeostatic_scaling.md) records for results and limits.
 
 ## Proposed project layout
 

@@ -1,9 +1,9 @@
 # Experiment E0006: Reward-modulated STDP with delayed eligibility
 
 ## Status and metadata
-- Status: preregistered; implementation pending
+- Status: completed; primary hypothesis supported on this synthetic task, with an exact simple baseline tie
 - Date: 2026-12-01
-- Code revision: pending
+- Code revision: source implemented in the current checkout; Git commit could not be recorded because `.git/index.lock` creation was denied by the read-only Git metadata permission
 - Owner: AGI-LAB 2.0
 
 ## Research question and prior work
@@ -32,14 +32,27 @@ Florian (2007) derives reward-modulated STDP rules, including a version with a s
 
 - Exact command: `agi-lab run configs/plasticity_delayed_reward_eligibility.toml`
 - Configuration: `configs/plasticity_delayed_reward_eligibility.toml`; freeze before implementation/run.
-- Tests: pending; must cover reward sign, eligibility decay with delay, matched forward/reverse cancellation in the no-reward baseline, trace reset, bounds, deterministic seeding, no-update recall, and run-record integration.
+- Tests: the focused suite covers exponential decay, signed pair eligibility, matched forward/reverse cancellation, bounded/deterministic reward runs, and run-record integration. Recall is evaluation-only by implementation; the simulation applies no training updates during recall.
 - Data: generated event sequences only; no external dataset/license applies. Preserve task mapping and episode seeds in metrics/run artifacts.
 - Environment: CPU only; track CPU/RAM and wall time at each scale. GPU is deferred unless those measurements show it is needed.
 
 ## Results
 
-Not run. No implementation or benchmark outcome is claimed.
+### Implementation and verification
+
+- Implemented the edge-local eligibility trace and runner in `src/agi_lab/neural/reward_eligibility.py` and `src/agi_lab/neural/reward_eligibility_experiment.py`.
+- Focused command: `python -m pytest tests/test_reward_eligibility.py -q` — 5 passed. Full suite: `python -m pytest -q` — 36 passed. The smoke configuration completed all seven expected method/delay conditions; it is engineering validation only.
+- Confirmatory command: `agi-lab run configs/plasticity_delayed_reward_eligibility.toml`.
+- Run: `runs/E0006_delayed_reward_eligibility-20261201T083939-1f748947/`; status `completed`; 105/105 conditions; 0 numeric failures; 2.24B neuron-steps; 317.04 seconds wall time; peak RSS 47,652,864 bytes (45.44 MiB); CPU-only. The runner sampled CPU 85 times; peak CPU was 12.61% of system capacity.
+- All five confirmatory seeds scored 1.00 successor accuracy for reward-modulated eligibility at every tested delay (0, 250, 1,000, and 2,000 ms) and every network size (10k, 50k, 100k). This exceeds the preregistered ≥0.75 at 0 ms and ≥0.50 at 1,000 ms thresholds.
+- At 0 ms, mean accuracy by size was 1.00 for eligibility, 0.30/0.30/0.30 for pair-STDP, and 0.60/0.70/0.70 for symmetric Hebbian (10k/50k/100k). At 1,000 ms, eligibility remained 1.00 at all sizes, exceeding both controls by at least 0.30. The preregistered accuracy criterion is met at all scales.
+- The data-matched transition-frequency reference scored 1.00. Thus the learned network matched the simple task-specific table; it did not demonstrate a benefit over that reference.
+- Mean directed transition-weight separation was 0.650 at 0 and 250 ms, 0.3739 at 1,000 ms, and 0.1376 at 2,000 ms, consistently across all sizes and seeds. The lower response margin at longer delays shows a measurable trace-decay cost, although accuracy stayed at ceiling through 2 seconds.
+- At 0 and 250 ms, about one quarter of event-transition weights reached each bound, indicating substantial saturation. At 1 and 2 seconds, no event-transition weights reached a bound. Pair-STDP's average forward/reverse separation was zero because its equal forward/reverse timing exposures canceled as designed. Symmetric Hebbian learning had zero direction separation and about half of event-transition weights reached the upper bound. No-learning weights remained unchanged.
+- No numerical failures occurred. Mean condition runtime ranged from roughly 0.29 seconds (10k controls) to 6.69 seconds (100k reward-trace conditions); per-condition timings and metrics are in `metrics.jsonl`. The `run.json` record contains total resource sampling and environment details.
+
+The confirmatory thresholds were supported, but this is a positive result on a deliberately small four-event task with explicit balanced reward labels. It does not establish language learning, learned reward prediction, general reinforcement learning, or superiority to a lookup table.
 
 ## Limitations and next decision
 
-The reward is an explicit task signal with a known positive/negative mapping, not a learned reward predictor. The event sequence vocabulary and four-cycle task are synthetic and small; the transition-frequency table can provide an exact mapping from the observed rewarded sequences. The eligibility mechanism is a simplified exponential trace, not a biochemical model. Even a positive outcome would support delayed local credit assignment only for this task. After E0006, test homeostatic stabilization and longer/more varied interference as a separate preregistered experiment.
+The reward is an explicit task signal with a known positive/negative mapping, not a learned reward predictor. The event sequence vocabulary and four-cycle task are synthetic and small; the transition-frequency table provides an exact mapping from the observed rewarded sequences. Training timing is scripted into local synaptic updates; network spiking is simulated at recall, not during training, so training-time plasticity/activity interactions remain untested. The eligibility mechanism is a simplified exponential trace, not a biochemical model. Ceiling accuracy hides the margin loss at longer delays, and short-delay weight saturation may be undesirable. This supports delayed local credit assignment only for this task. Next, test homeostatic stabilization and longer/more varied interference as a separate preregistered experiment.

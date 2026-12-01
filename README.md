@@ -4,7 +4,7 @@ AGI-LAB 2.0 is a research project investigating language learning through biolog
 
 ## Current status
 
-Milestones 0–2 are evidence complete for the current CPU-first scope. Milestone 3 is in progress: E0005 shows pair-STDP can learn a synthetic recurrent sequence task across 10k–100k cells, while a transition-frequency reference matches its accuracy. Broader plasticity, retention, and baseline comparisons remain. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
+Milestones 0–2 are evidence complete for the current CPU-first scope. Milestone 3 is in progress: E0005 showed pair-STDP learning a synthetic sequence; E0006 showed reward-modulated eligibility working through 2-second delays; and E0007 showed slow synaptic scaling reducing weight saturation while preserving cue accuracy across 10k–100k cells. A transition-frequency reference matched all three experiments, and E0007 lowered immediate-reward response margin. Broader plasticity, online spiking-driven learning, retention, and harder baseline comparisons remain. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
 
 ## Quick start
 
