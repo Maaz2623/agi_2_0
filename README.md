@@ -13,14 +13,14 @@ Use Python 3.11 or newer. With network access, install the package and developme
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,profile]"
+python -m pip install -e ".[dev,profile,simulation]"
 agi-lab run configs/smoke.toml
 python -m pytest -q
 ```
 
 For a source-tree run without installing the package, set `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH = "src"`) before running `python -m agi_lab.cli run configs/smoke.toml` or `python -m pytest -q`. This path was used in the restricted-network environment. The smoke experiment checks only runner, seed, and metric recording; it does not test learning.
 
-Optional `profile` installs `psutil` for process CPU/RAM sampling. The project is CPU-only; no GPU or model-framework package is required.
+Optional `profile` installs `psutil` for process CPU/RAM sampling. Optional `simulation` installs NumPy for CPU neural experiments. The project is CPU-only; no GPU or deep-learning framework package is required.
 
 ## Project map
 
@@ -35,7 +35,7 @@ Optional `profile` installs `psutil` for process CPU/RAM sampling. The project i
 - `VERSION_CONTROL.md` — branch, commit, and artifact conventions.
 - `experiments/` — self-contained experiment plans and records.
 - `configs/` — version-controlled run configurations.
-- `src/agi_lab/` — configuration, runner, CLI, seeding, environment capture, profiling, and infrastructure smoke target.
+- `src/agi_lab/` — configuration, runner, CLI, seeding, environment capture, profiling, infrastructure smoke target, and Milestone 2 candidate-unit experiments.
 - `tests/` — focused component, CLI integration, failure-path, and scale checks.
 - `runs/` — generated outputs; kept out of version control except small, intentional examples.
 

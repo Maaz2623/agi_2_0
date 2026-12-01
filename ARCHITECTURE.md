@@ -2,7 +2,7 @@
 
 ## Status
 
-Milestone 1 runner implemented. Neural computation and learning architecture remain unselected and unimplemented.
+Milestone 1 runner implemented. Milestone 2's CPU candidate-unit simulator is under study; no learning architecture has been selected.
 
 ## Proposed project layout
 
@@ -27,4 +27,4 @@ Configuration + hypothesis + data manifest → validation → seed/environment c
 
 ## Boundaries and alternatives
 
-The runner does not depend on a neural model or learning rule. Python 3.11+ is selected because TOML parsing is available in the standard library; the runtime has no required third-party dependencies. pytest is a development extra and psutil is optional for CPU/RAM profiling. The current project scope is CPU-only. TOML is the configuration format. Transformers, spiking units, recurrent/state-space methods, rate models, and hybrid approaches remain research alternatives, not settled architecture.
+The runner does not depend on a neural model or learning rule. Python 3.11+ is selected because TOML parsing is available in the standard library; the runtime has no required third-party dependencies. pytest is a development extra and psutil is optional for CPU/RAM profiling. NumPy is an optional `simulation` extra used to vectorize CPU neural populations. The current project scope is CPU-only. TOML is the configuration format. Rate, LIF, and Izhikevich units are Milestone 2 comparison candidates, not an integrated or selected architecture. Transformers, other spiking units, recurrent/state-space methods, associative models, and hybrid approaches remain research alternatives.

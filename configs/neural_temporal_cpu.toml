@@ -1,0 +1,16 @@
+experiment_id = "E0002_temporal_population_scale"
+hypothesis = "At matched 10 Hz reference drive, rate, LIF, and Izhikevich populations show distinct temporal response and CPU costs across held-out stimulus families and increasing sizes while remaining numerically stable."
+callable = "agi_lab.neural.experiment:run_temporal_population"
+seed = 11
+output_root = "runs"
+
+[parameters]
+population_sizes = [1000, 10000, 50000, 100000]
+seeds = [11, 23, 47]
+models = ["rate", "lif", "izhikevich"]
+stimulus_families = ["step_pulse", "paired_pulses", "ramp", "chirp", "ou_fast", "ou_slow", "compound", "amplitude_shift"]
+duration_ms = 2000
+dt_ms = 1.0
+bin_ms = 10.0
+target_rate_hz = 10.0
+heterogeneity = 0.05

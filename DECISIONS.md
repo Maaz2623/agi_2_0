@@ -24,6 +24,14 @@ Record accepted decisions with evidence. Proposed choices below are not binding 
 - Trade-offs: larger workloads may be slower or memory-limited; model scaling must be sized to available CPU resources and measured incrementally.
 - Date / owner: 2026-12-01 / project
 
+### D-003 — NumPy for vectorized CPU population experiments
+- Status: accepted for Milestone 2 experiments only
+- Context: pure-Python per-neuron loops would make 10k–100k population sweeps needlessly slow; NumPy is already available on the development machine.
+- Decision: implement candidate neuron populations with NumPy and keep it in the optional `simulation` extra, separate from the runner's base dependencies. Avoid GPU/deep-learning frameworks for these experiments.
+- Evidence: 10k-unit component stress checks and an exploratory 23.184B neuron-step sweep completed locally; a committed clean-revision run is pending corrected CPU sampling.
+- Trade-offs: CPU simulation is memory efficient but vectorized array operations are not event-driven or synapse-sparse yet; the first E0002 experiment excludes connectivity.
+- Date / owner: 2026-12-01 / project
+
 ## Decision record template
 
 ### D-000 — <title>

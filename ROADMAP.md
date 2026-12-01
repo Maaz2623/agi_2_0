@@ -24,6 +24,12 @@ Planned work: configuration validation, seed control, run metadata, structured m
 
 Milestones 2–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
 
+## Milestone 2 — Neural computation
+
+**Status:** In progress.  
+**GPU need:** No; the current experiment is CPU-only.  
+**Current work:** E0002 compares rate, LIF, and Izhikevich population responses across eight held-out synthetic temporal stimulus families and sizes up to 100,000. The first exploratory sweep completed. A clean-revision rerun is pending because CPU sampling cadence needs correction before resource results can be interpreted.
+
 ## Compute need by milestone
 
 The active plan is CPU-only. These are workload expectations, not claims that every planned experiment will fit a particular runtime. We will measure elapsed time and memory and revisit compute only when an actual experiment exceeds the local budget.
@@ -32,7 +38,7 @@ The active plan is CPU-only. These are workload expectations, not claims that ev
 |---|---|---|
 | 0 — Project and governance | No | Setup, documentation, and smoke run on the workstation. |
 | 1 — Experimental foundation | No | Runner, profiling, benchmarks, and large infrastructure tests run on CPU. |
-| 2 — Neural computation | No for initial work | Small and medium populations and neuron comparisons on CPU; report limits if scale becomes impractical. |
+| 2 — Neural computation | No | Characterize CPU populations from 1k to 100k units and report resource limits by model and stimulus. |
 | 3 — Synaptic learning | No for initial work | Controlled learning-rule experiments on CPU; prioritize interpretable comparisons over large simulation size. |
 | 4 — Credit assignment | No for initial work | Small delayed-learning tasks on CPU. |
 | 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |

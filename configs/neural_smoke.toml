@@ -1,0 +1,16 @@
+experiment_id = "E0002_temporal_population_smoke"
+hypothesis = "All candidate population simulators run with bounded states on a short, varied CPU smoke protocol."
+callable = "agi_lab.neural.experiment:run_temporal_population"
+seed = 11
+output_root = "runs"
+
+[parameters]
+population_sizes = [16, 64]
+seeds = [11]
+models = ["rate", "lif", "izhikevich"]
+stimulus_families = ["step_pulse", "ramp", "chirp", "ou_fast", "compound"]
+duration_ms = 400
+dt_ms = 1.0
+bin_ms = 10.0
+target_rate_hz = 10.0
+heterogeneity = 0.05
