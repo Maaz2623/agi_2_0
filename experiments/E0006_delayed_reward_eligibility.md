@@ -3,7 +3,7 @@
 ## Status and metadata
 - Status: completed; primary hypothesis supported on this synthetic task, with an exact simple baseline tie
 - Date: 2026-12-01
-- Code revision: source implemented in the current checkout; Git commit could not be recorded because `.git/index.lock` creation was denied by the read-only Git metadata permission
+- Run revision: base commit `563a05c70e24a961a7bb2f7662e13751c39f470e`, dirty working tree. The source and result documentation were committed afterward in `734f8b33421bb640c1ad6f27d8f5df0f1b6c0451` and merged to `main` at `ef4b7aebfcfffe72b448836548e1727ff60143bf`. The original run record does not contain a source-tree hash, so it cannot prove byte-for-byte identity with the later commit.
 - Owner: AGI-LAB 2.0
 
 ## Research question and prior work

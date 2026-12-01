@@ -2,10 +2,10 @@
 
 ## Status and metadata
 
-- Status: preregistered; development pilot complete; confirmatory sweep pending
+- Status: preregistered; development pilot and engineering checks complete; confirmatory sweep pending
 - Date: 2026-12-01
 - Milestone: 3 — Synaptic learning foundation
-- Code revision: pending
+- Code revision: pending implementation commit (preregistration committed as `101c564` before the confirmatory run)
 
 ## Research question and prior work
 
@@ -29,16 +29,16 @@ Bi and Poo (1998) measured synaptic changes dependent on the relative timing of 
 ## Reproduction
 
 - Exact command: `agi-lab run configs/plasticity_online_spike_learning.toml`
-- Engineering tests: focused suite 4 passed; smoke run `E0008_online_spike_smoke-20261201T093711-bfab5992` completed 5/5 conditions. Full project suite passed 41 tests before the development run.
+- Engineering tests: focused suite 4 passed; full project suite 41 passed after the current simulator refactor; current smoke run `E0008_online_spike_smoke-20261201T094748-01f6d066` completed 5/5 conditions. The full suite and smoke run are engineering checks, not evidence for the learning hypotheses.
 - Development run: `runs/E0008_online_spike_development-20261201T094025-3d1245bf/`; one 10k network/seed 9911, 128 training and 128 held-out examples, 7 conditions; 645.12M neuron-steps, 45.42 s, peak RSS 46,833,664 bytes, zero numeric failures. This seed is excluded from confirmation.
 - Development outcomes (not confirmatory): no-learning held-out sampled accuracy 0.320, pair-STDP 0.789, symmetric Hebbian 0.688, pair-STDP+scaling 0.789, pair-STDP+adaptive threshold 0.688, reward eligibility 0.258 at 0 delay and 0.320 at 1,000 ms. The learned transition table was 0.789. Scaling reduced bound fraction from 0.072 to 0.012. Adaptive threshold reduced E/I rates to 5.2/0.7 Hz but its mean threshold reached 1.994 of the configured 2.0 maximum and accuracy fell relative to pair-STDP. This is one seed used only to validate the activity regime and freeze the confirmatory protocol; it does not establish the hypotheses.
 - Development command: `agi-lab run configs/plasticity_online_spike_development.toml`.
-- The simulator receives only vocabulary size and sampled examples; the current implementation does not pass the generator's hidden transition matrix to the learner. The matrix is confined to experience generation and baseline/evaluation bookkeeping. During held-out evaluation, weights and thresholds are frozen.
+- The development pilot predates the final refactor that removed the transition matrix from the simulator call interface. Its updates never used the matrix, but its exact code revision is not the current clean implementation. The current simulator receives only vocabulary size and sampled examples; the matrix is confined to experience generation and baseline/evaluation bookkeeping. During held-out evaluation, weights and thresholds are frozen.
 - Data: synthetic seed-generated transition examples; no external source or license.
 
 ## Results
 
-No confirmatory outcome is claimed yet.
+No confirmatory outcome is claimed yet. The code has passed the complete engineering suite and the small runner smoke check; the large confirmatory sweep has not started.
 
 ## Limitations and next decision
 
