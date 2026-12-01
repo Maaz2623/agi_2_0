@@ -2,6 +2,14 @@
 
 This file records research sources, claims, limitations, and implications for each experiment.
 
+## 2026-12-01 — Milestone 3: pair-STDP component audit and network follow-up
+
+Bi and Poo (1998) measured timing-dependent potentiation and depression in cultured hippocampal neurons, including dependence on initial synaptic strength and cell type; this supports treating a chosen exponential update as a candidate, not as a universal rule. [Primary study](https://www.gatsby.ucl.ac.uk/~pel/course_wuhan/papers/bi.poo_1998.pdf) Song, Miller, and Abbott (2000) modeled pair STDP with competition and synaptic balance, motivating a network-level test beyond independent synapses. [Primary study](https://www.nature.com/articles/nn0900_919) Vogels et al. (2011) modeled inhibitory plasticity as a way to maintain balanced activity and support synaptic memories; it motivates measuring activity and deferring the extra mechanism until an isolated comparison is understood. [Primary study](https://pubmed.ncbi.nlm.nih.gov/22075724/)
+
+E0004's recorded run completed 243 conditions with zero non-finite weights. Pair-STDP separated assigned synthetic order groups, while symmetric Hebbian and no-learning controls stayed near chance. However, the low-noise pair-STDP weights saturated at both bounds and the scalar held-out timing metric did not separately measure response at each held-out interval. Treat the result as preliminary local component evidence; it does not establish interval generalization, network learning, or retention. Details and aggregate slices are in [E0004](experiments/E0004_pair_stdp_order_learning.md).
+
+**Open question:** Can local pair-STDP produce a cue-retrievable recurrent association that survives a delay and interference, at stable activity levels, compared with matched no-learning and order-insensitive controls? E0005 is preregistered as a draft in [its record](experiments/E0005_recurrent_temporal_association.md); it has not been implemented or run. The split and outcome protocol must be frozen before implementation/evaluation.
+
 ## Open questions
 
 - Which operating ranges keep recurrent activity useful and finite when a local plasticity rule is added?

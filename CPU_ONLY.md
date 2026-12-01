@@ -1,6 +1,10 @@
-# CPU-only development
+# CPU development and portable GPU path status
 
-AGI-LAB 2.0 currently targets CPU execution. No GPU runtime, CUDA package, or PyTorch installation is required. The experiment runner records the CPU/platform and available RAM; installing the optional `profile` extra enables process-level CPU and RAM sampling through `psutil`.
+CPU is the default and validated development path. The project charter also requires a portable GPU/Colab path. That path is not yet implemented or verified: the current package has no GPU backend, GPU-aware seeding, accelerator metadata capture, or GPU memory profiling. Do not treat this document or CPU execution as satisfying the GPU requirement. The CPU runner records CPU/platform and available RAM; installing the optional `profile` extra enables process-level CPU and RAM sampling through `psutil`.
+
+## GPU/Colab status
+
+GPU execution is an open foundation task. Before using a GPU run as evidence, select an optional backend, document a clean Colab setup that does not alter CPU setup, add backend-aware seed and environment capture, measure accelerator memory/utilization where available, and run a reproducible GPU smoke experiment. Record unavailable accelerator metrics explicitly. Until then, use the CPU commands below.
 
 ## Install and run
 

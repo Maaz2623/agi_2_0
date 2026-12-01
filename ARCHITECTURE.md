@@ -2,7 +2,7 @@
 
 ## Status
 
-Milestones 1 and 2 are evidence complete. E0002 characterized rate, LIF, and Izhikevich populations; E0003 adds a sparse fixed-outdegree recurrent E/I LIF simulator and CPU-scale experiment. No synaptic learning architecture has been selected.
+Milestone 2 is evidence complete; Milestones 0, 1, and 3 remain in progress. The CPU runner is implemented, but the charter-required portable GPU/Colab path is not. E0002 characterized rate, LIF, and Izhikevich populations; E0003 adds a sparse fixed-outdegree recurrent E/I LIF simulator; E0004 checks a local pair-STDP update on independent synthetic synapses. E0004 does not establish a task-capable learning architecture. No synaptic learning architecture has been selected.
 
 ## Proposed project layout
 
@@ -27,4 +27,4 @@ Configuration + hypothesis + data manifest → validation → seed/environment c
 
 ## Boundaries and alternatives
 
-The runner does not depend on a neural model or learning rule. Python 3.11+ is selected because TOML parsing is available in the standard library; the runtime has no required third-party dependencies. pytest is a development extra and psutil is optional for CPU/RAM profiling. NumPy is an optional `simulation` extra used to vectorize CPU neural populations. The current project scope is CPU-only. TOML is the configuration format. Rate, LIF, and Izhikevich units are Milestone 2 comparison candidates, not an integrated or selected architecture. Transformers, other spiking units, recurrent/state-space methods, associative models, and hybrid approaches remain research alternatives.
+The runner does not depend on a neural model or learning rule. Python 3.11+ is selected because TOML parsing is available in the standard library; the runtime has no required third-party dependencies. pytest is a development extra and psutil is optional for CPU/RAM profiling. NumPy is an optional `simulation` extra used to vectorize CPU neural populations. CPU is the validated baseline; an optional GPU backend and Colab setup remain required foundation work. TOML is the configuration format. Rate, LIF, and Izhikevich units are Milestone 2 comparison candidates, not an integrated or selected architecture. Transformers, other spiking units, recurrent/state-space methods, associative models, and hybrid approaches remain research alternatives.

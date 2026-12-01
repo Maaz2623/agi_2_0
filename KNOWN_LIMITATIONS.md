@@ -7,3 +7,4 @@
 - Network topology is random and unstructured, synapses have fixed weights and no transmission delay, and stimuli are synthetic. These experiments do not test language or LLM-like generalization.
 - Scientific benchmarks and datasets are still unselected; the benchmark harness has only synthetic test fixtures.
 - Data sources, licenses, partitions, and contamination checks have not been selected.
+- E0004's synthetic independent-synapse result is not network task learning. Its low-noise weights saturate, and the scalar held-out timing metric does not establish generalization to unseen intervals.

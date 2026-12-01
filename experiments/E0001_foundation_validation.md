@@ -18,7 +18,7 @@
 - Cost tracked: wall duration per run and process CPU/RAM when optional `psutil` is installed.
 
 ## Reproduction
-- Environment: Windows workstation, Python 3.13.4, pytest 8.4.2, psutil 7.2.2, Intel64 Family 6 Model 142, 8 logical CPUs. Git repository initialized after this run; GPU support is outside the CPU-only scope.
+- Environment: Windows workstation, Python 3.13.4, pytest 8.4.2, psutil 7.2.2, Intel64 Family 6 Model 142, 8 logical CPUs. Git repository initialized after this run. At the time, project notes excluded GPU support; this was later found inconsistent with the project charter. Milestones 0–1 remain open until the portable GPU/Colab path is documented and execution support is verified.
 - Install command: `python -m pip install -e ".[dev,profile]"` — completed successfully; pytest was already installed and psutil was added.
 - Exact test command: `python -m pytest -q`
 - Exact CLI command: `agi-lab run configs/smoke.toml`

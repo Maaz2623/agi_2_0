@@ -1,3 +1,5 @@
 # Failed experiments
 
-No experiments have run, so there are no negative results to report. Do not use this file to hide failed runs: record each failure with its experiment ID, exact setup, observed error/result, diagnosis confidence, and follow-up decision.
+# Negative and inconclusive results
+
+No experiment has a recorded runtime failure. E0004 completed, but its claimed held-out timing probe is inconclusive because the scalar metric does not evaluate task performance separately at the held-out intervals. This is a validity limitation, not a failed run. See [E0004](experiments/E0004_pair_stdp_order_learning.md) for exact setup, recorded results, diagnosis, and follow-up. Preserve failed and inconclusive findings rather than removing or replacing their records.
