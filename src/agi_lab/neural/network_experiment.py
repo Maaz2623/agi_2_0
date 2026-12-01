@@ -71,7 +71,7 @@ def run_sparse_ei_propagation(
                             "input_spikes", "downstream_spikes", "downstream_spikes_per_input_cell_spike",
                             "downstream_recruitment_fraction", "downstream_mean_rate_hz",
                             "excitatory_mean_rate_hz", "inhibitory_mean_rate_hz",
-                            "population_rate_fano_10ms", "finite_failures", "max_abs_voltage",
+                            "population_rate_cv_squared_10ms", "finite_failures", "max_abs_voltage",
                             "elapsed_seconds", "neuron_steps_per_second", "synaptic_events_per_second",
                         ):
                             emit_metric(name, result[name], step=completed, **dimensions)

@@ -21,7 +21,7 @@
 - **Stimuli:** step/pulse, paired pulses, chirp, and slow correlated-noise envelopes from the existing seeded generator. Each drives a fixed 5% sample of excitatory input cells; the varied waveform is delivered only to those cells.
 - **Conditions:** coupling scales 0, 0.5, 1.0, and 2.0; inhibitory gain multipliers 0.5, 1.0, and 2.0 are crossed with each scale. Coupling 0 is the disconnected control. Excitatory weights, topology, input subset, and drive are held fixed across each matched condition group.
 - **Seeds:** 11, 23, and 47. Every size × seed × stimulus × coupling condition is run.
-- **Primary outcomes:** fraction of non-input cells recruited; non-input spikes per input-cell spike; excitatory/inhibitory rate; binned population-rate Fano factor as a synchrony proxy; finite-state failures and maximum voltage; wall time, throughput, and process RAM.
+- **Primary outcomes:** fraction of non-input cells recruited; non-input spikes per input-cell spike; excitatory/inhibitory rate; squared coefficient of variation of 10 ms population-rate bins as a size-normalized synchrony proxy; finite-state failures and maximum voltage; wall time, throughput, and process RAM.
 - **Controls:** disconnected coupling estimates direct input response; identical seed-specific topology and input subset are reused across matched coupling conditions. No plasticity, learned answer rules, or parameter selection against outcomes.
 - **Success criteria:** complete records for every condition, finite bounded state, non-input response above disconnected control in at least one predeclared recurrent setting, and cost reported by scale. A null/failed propagation result is valid evidence and will not be retuned away.
 
@@ -33,7 +33,7 @@
 
 ## Results
 
-Pending.
+Pending final audited run. During the exploratory full-scale run, the initial synchrony metric was the variance-to-mean ratio of raw population spike counts. As expected mathematically, this grew with population size and was not appropriate for comparing scales. It is replaced before the final run by squared coefficient of variation of binned population rate, which is invariant to multiplying all counts by population size. The earlier run remains in `runs/` as a development result and is not used for the final synchrony comparison.
 
 ## Interpretation, limitations, and next decision
 

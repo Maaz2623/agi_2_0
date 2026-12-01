@@ -7,7 +7,7 @@ import json
 
 from agi_lab.config import load_config
 from agi_lab.neural.models import MODEL_NAMES, calibrate_izhikevich_current, lif_reference_current, simulate_population
-from agi_lab.neural.network import make_random_outgoing_graph, simulate_ei_network
+from agi_lab.neural.network import _population_rate_cv_squared, make_random_outgoing_graph, simulate_ei_network
 from agi_lab.neural.network_experiment import run_sparse_ei_propagation
 from agi_lab.neural.stimuli import STIMULUS_FAMILIES, make_stimulus
 from agi_lab.runner import run_experiment
@@ -122,6 +122,14 @@ def test_disconnected_ei_control_does_not_recruit_undriven_cells() -> None:
     assert result["downstream_spikes"] == 0
     assert result["downstream_recruitment_fraction"] == 0.0
     assert result["finite_failures"] == 0
+
+
+def test_population_rate_cv_squared_is_comparable_across_population_scale() -> None:
+    base = np.array([2.0, 4.0, 6.0])
+    scaled = 100.0 * base
+    base_value = _population_rate_cv_squared(base)
+    scaled_value = _population_rate_cv_squared(scaled)
+    assert np.isclose(base_value, scaled_value)
 
 
 def test_sparse_ei_recurrence_can_propagate_past_direct_input() -> None:

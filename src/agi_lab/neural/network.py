@@ -8,6 +8,12 @@ from typing import Any
 import numpy as np
 
 
+def _population_rate_cv_squared(bin_counts: np.ndarray) -> float:
+    """Return squared CV of binned population counts, invariant to population scale."""
+    mean_count = float(np.mean(bin_counts)) if bin_counts.size else 0.0
+    return float(np.var(bin_counts) / (mean_count * mean_count)) if mean_count > 0 else 0.0
+
+
 def make_random_outgoing_graph(population_size: int, out_degree: int, seed: int) -> np.ndarray:
     """Return fixed-outdegree targets, excluding self connections and multapses."""
     if population_size < 2 or out_degree < 1 or out_degree >= population_size:
@@ -118,7 +124,7 @@ def simulate_ei_network(
     elapsed = max(time.perf_counter() - started, 1e-12)
     non_input_count = n - input_count
     downstream_rate = downstream_spikes * 1000.0 / (non_input_count * steps * dt)
-    fano = float(np.var(pop_counts) / np.mean(pop_counts)) if np.mean(pop_counts) > 0 else 0.0
+    population_rate_cv_squared = _population_rate_cv_squared(pop_counts)
     return {
         "population_size": n,
         "excitatory_count": n_exc,
@@ -133,7 +139,7 @@ def simulate_ei_network(
         "downstream_mean_rate_hz": downstream_rate,
         "excitatory_mean_rate_hz": exc_spikes * 1000.0 / (n_exc * steps * dt),
         "inhibitory_mean_rate_hz": inh_spikes * 1000.0 / ((n - n_exc) * steps * dt),
-        "population_rate_fano_10ms": fano,
+        "population_rate_cv_squared_10ms": population_rate_cv_squared,
         "finite_failures": finite_failures,
         "max_abs_voltage": max_abs_voltage,
         "elapsed_seconds": elapsed,
