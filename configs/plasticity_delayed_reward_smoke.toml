@@ -1,0 +1,31 @@
+experiment_id = "E0006_delayed_reward_smoke"
+hypothesis = "Engineering smoke check for delayed reward eligibility implementation; not confirmatory evidence."
+callable = "agi_lab.neural.reward_eligibility_experiment:run_delayed_reward_eligibility"
+seed = 11
+output_root = "runs"
+
+[parameters]
+population_sizes = [1000]
+seeds = [11]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning", "reward_mod_eligibility"]
+reward_delays_ms = [0, 250, 1000, 2000]
+out_degree = 16
+event_group_fraction_of_excitatory = 0.05
+training_repetitions = 2
+training_lags_ms = [5.0, 15.0, 25.0]
+pair_learning_rate = 0.01
+pair_tau_ms = 20.0
+eligibility_tau_ms = 1000.0
+reward_learning_rate = 1.0
+initial_weight = 0.35
+weight_min = 0.05
+weight_max = 0.70
+excitatory_weight = 0.35
+inhibitory_weight = 1.4
+inhibitory_gain = 1.0
+coupling_scale = 1.0
+input_current = 6.0
+cue_duration_ms = 10
+recall_duration_ms = 30
+readout_start_ms = 10
+dt_ms = 1.0

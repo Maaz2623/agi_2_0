@@ -63,6 +63,8 @@ Clearly distinguish demonstrated results, preliminary results, theoretical propo
 6.  **Measure costs as well as quality.** Track parameter count, data usage, training time, inference latency, throughput, peak memory, and compute requirements.
     
 7.  **Keep experiments reproducible.** Use explicit configurations, seeds, versioned data manifests, deterministic behavior where practical, and machine-readable result records.
+
+8.  **Use large-scale CPU experiments where feasible.** Scientific experiments should cover broad conditions, multiple seeds, and the largest sizes supported by measured local resources. Small component tests remain appropriate for debugging and correctness, but do not count as milestone evidence by themselves. Scale upward incrementally and record resource-limited exclusions.
     
 
 ## Target model
@@ -85,7 +87,7 @@ Establish:
     
 -   Python packaging and dependency management.
     
--   A documented CPU development path and a portable GPU/Colab path.
+    -   A documented CPU development path; add GPU/Colab support only if measured CPU workload requires it.
     
 -   Data storage conventions, license tracking, and privacy rules.
     
@@ -98,7 +100,7 @@ Establish:
 
 ### Milestone 1 — Experimental foundation
 
-Build the experiment runner, configuration system, seed management, structured logging, metrics, independent component tests, benchmark harness, and CPU/RAM/GPU profiling.
+Build the experiment runner, configuration system, seed management, structured logging, metrics, independent component tests, benchmark harness, and CPU/RAM profiling. GPU profiling and execution are deferred unless measured CPU workloads require them.
 
 Every run should record:
 
@@ -115,7 +117,7 @@ Every run should record:
 -   Baseline and comparison details.
     
 
-**Exit criteria:** Experiments can be reproduced; results are recorded automatically; components can be tested independently; local and GPU execution are supported.
+**Exit criteria:** Experiments can be reproduced on CPU; results are recorded automatically; components can be tested independently; CPU/RAM costs are measured. GPU execution is deferred until measured workloads require it.
 
 ### Milestone 2 — Neural computation
 
@@ -267,8 +269,8 @@ For every experiment:
 10.  Advance only when the milestone exit criteria have evidence.
     
 
-## First project session
+## Current project continuation
 
-Start with Milestone 0 and Milestone 1 planning. Propose the clean directory structure, software architecture, experiment-record format, testing and reproducibility strategy, documentation templates, and initial setup tasks.
+Milestones 0–2 are complete for the CPU-first scope; Milestone 3 is in progress. Continue one researched, preregistered experiment at a time. E0006 showed delayed-reward eligibility can learn the synthetic task, while a transition-frequency table tied it and short-delay weights saturated. E0007 showed slow synaptic scaling can reduce that saturation while preserving task accuracy, with a lower immediate-reward response margin; the table still tied it. Next, investigate activity-dependent rate homeostasis integrated with online spiking-driven plasticity and broader held-out sequences. Keep experiments at large scale within measured local CPU/RAM capacity.
 
 Do not begin implementing the 100-million-parameter model yet. Do not jump to language modeling before the experimental foundation and preceding learning mechanisms have been tested. Keep the original AGI-LAB untouched and use it as a reference library for ideas that must be reproduced and verified.

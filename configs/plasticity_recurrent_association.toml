@@ -1,0 +1,29 @@
+experiment_id = "E0005_recurrent_temporal_association"
+hypothesis = "Pair STDP learns successor direction in a randomized four-event cycle and retains useful successor accuracy after reverse-cycle interference, compared with symmetric Hebbian and no-learning controls, across CPU networks from 10k to 100k cells."
+callable = "agi_lab.neural.plasticity_network_experiment:run_recurrent_temporal_association"
+seed = 11
+output_root = "runs"
+
+[parameters]
+population_sizes = [10000, 50000, 100000]
+seeds = [101, 211, 307, 401, 503]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning"]
+out_degree = 32
+event_group_fraction_of_excitatory = 0.05
+training_repetitions = 50
+interference_repetitions = 20
+training_lags_ms = [5.0, 15.0, 25.0]
+learning_rate = 0.01
+tau_ms = 20.0
+initial_weight = 0.35
+weight_min = 0.05
+weight_max = 0.70
+excitatory_weight = 0.35
+inhibitory_weight = 1.4
+inhibitory_gain = 1.0
+coupling_scale = 1.0
+input_current = 6.0
+cue_duration_ms = 40
+recall_duration_ms = 100
+readout_start_ms = 40
+dt_ms = 1.0
