@@ -1,0 +1,15 @@
+experiment_id = "E0004_pair_stdp_order_learning"
+hypothesis = "Pair-based STDP stores pre/post spike order under held-out timing intervals and noisy pairings, while order-insensitive Hebbian and no-learning controls do not; results are measured through 100k synapses on CPU."
+callable = "agi_lab.neural.plasticity_experiment:run_pair_stdp_order_learning"
+seed = 11
+output_root = "runs"
+
+[parameters]
+synapse_counts = [1000, 10000, 100000]
+seeds = [11, 23, 47]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning"]
+jitter_levels_ms = [0.0, 2.0, 5.0]
+order_noise_levels = [0.0, 0.2, 0.4]
+repetitions = 200
+learning_rate = 0.01
+tau_ms = 20.0

@@ -1,0 +1,15 @@
+experiment_id = "E0004_pair_stdp_smoke"
+hypothesis = "The paired-spike plasticity comparison runs through the integrated CPU experiment runner."
+callable = "agi_lab.neural.plasticity_experiment:run_pair_stdp_order_learning"
+seed = 11
+output_root = "runs"
+
+[parameters]
+synapse_counts = [1000]
+seeds = [11]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning"]
+jitter_levels_ms = [0.0]
+order_noise_levels = [0.0]
+repetitions = 20
+learning_rate = 0.01
+tau_ms = 20.0
