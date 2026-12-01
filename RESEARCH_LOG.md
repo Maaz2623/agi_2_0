@@ -8,7 +8,13 @@ Bi and Poo (1998) measured timing-dependent potentiation and depression in cultu
 
 E0004's recorded run completed 243 conditions with zero non-finite weights. Pair-STDP separated assigned synthetic order groups, while symmetric Hebbian and no-learning controls stayed near chance. However, the low-noise pair-STDP weights saturated at both bounds and the scalar held-out timing metric did not separately measure response at each held-out interval. Treat the result as preliminary local component evidence; it does not establish interval generalization, network learning, or retention. Details and aggregate slices are in [E0004](experiments/E0004_pair_stdp_order_learning.md).
 
-**Open question:** Can local pair-STDP produce cue-retrievable directed sequence transitions that resist reversed-cycle interference at stable activity levels compared with matched no-learning, order-insensitive, and transition-frequency baselines? E0005 is preregistered in [its record](experiments/E0005_recurrent_temporal_association.md) for 10k/50k/100k cells and five seeds; it has not yet been implemented or run.
+### Experiment E0005 outcome
+
+The preregistered run tested 10k/50k/100k E/I LIF networks, five confirmatory seeds, and pair-STDP, symmetric Hebbian, and no-learning conditions (45 runs; 2.88B neuron-steps; 945 metric events). Pair-STDP scored 1.00 successor accuracy for every seed at all three scales and retained 1.00 original-cycle accuracy after the 20-repeat reversed-cycle interference. Symmetric Hebbian averaged 0.30/0.55/0.65 and no-learning 0.40/0.30/0.40 at the three sizes. The transition-frequency baseline scored 1.00, matching pair-STDP on this deterministic task. All states remained finite; pair-STDP weights did not saturate. Peak RSS was 46.1 MB and wall time was 172.44 seconds. Full protocol and limitations are in [E0005](experiments/E0005_recurrent_temporal_association.md).
+
+This supports network learning on the defined synthetic sequence task, not superiority to a simple lookup strategy, broad sequence generalization, or language learning. The E0005 run used the clean committed revision; its seed list excluded the separate development pilot.
+
+**Open question:** Can reward-modulated STDP with eligibility traces learn under delayed feedback, and can homeostatic mechanisms improve retention/stability under larger and more varied interference? Compare those mechanisms at matched CPU scale and event budgets before closing Milestone 3.
 
 ## Open questions
 

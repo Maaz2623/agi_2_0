@@ -1,9 +1,9 @@
 # Experiment E0005: Recurrent temporal association with local plasticity
 
 ## Status and metadata
-- Status: implemented and component-verified; preregistered CPU scale sweep pending
+- Status: complete; preregistered CPU scale sweep executed
 - Date: 2026-12-01
-- Code revision: pending
+- Code revision: `cb94813cdfbac3df532453056b9e71c2697e24ff`
 - Owner: AGI-LAB 2.0
 
 ## Research question and prior work
@@ -23,7 +23,7 @@ Vogels et al. (2011) modeled inhibitory plasticity as a homeostatic mechanism fo
 - **Task:** Four event populations are assigned a directed cycle by a seeded random permutation. Each training episode presents one population's spike event followed by its successor's event, at lags cycling through 5, 15, and 25 ms. At recall, stimulate one population alone and classify its successor by which of the other three event populations produces the most downstream spikes. The transition cycle is randomized per seed and is not encoded in inference logic.
 - **Network:** Sparse recurrent 80/20 E/I LIF network based on E0003. Sizes: 10k, 50k, and 100k cells; 32 outgoing edges per neuron. Four disjoint event populations each contain 5% of excitatory cells. Topology and event populations are identical across matched rule conditions. Only recurrent excitatory event-to-event weights change; background weights remain fixed. Plastic bounds are [0.05, 0.70], starting weight 0.35.
 - **Mechanisms:** Pair-STDP update `Δw = ±η exp(-|Δt|/τ)` with potentiation for pre-before-post and depression for post-before-pre; symmetric Hebbian control increments both edge directions for a coactive pair regardless of event order; and fixed-weight/no-learning control. Set η=0.01 and τ=20 ms. Same seeded graph, event episodes, initial weights, and training count within each matched condition.
-- **Training and evaluation:** Train each of four cycle transitions 50 times (200 paired episodes) using event timing only. At recall, stimulate one event group for 40 ms, then measure successor spikes in the following 60 ms without plastic updates. Present the exact reverse cycle 20 times as interference and evaluate original and reverse cycles separately. Confirmatory seeds: 101, 211, 307, 401, 503. A separate engineering pilot on seed 11 found that 10 ms cue pulses produced chance-level recall, so the cue duration was fixed at 40 ms before the confirmatory sweep; seed 11 is excluded from confirmatory results. Cross three sizes and three mechanisms for 45 primary conditions. A non-biological transition-frequency table trained on the same episodes is a data-matched reference.
+- **Training and evaluation:** Train each of four cycle transitions 50 times (200 paired episodes) using event timing only. At recall, stimulate one event group for 40 ms, then measure successor spikes in the following 60 ms without plastic updates. Present the exact reverse cycle 20 times as interference and evaluate original and reverse cycles separately. Confirmatory seeds: 101, 211, 307, 401, 503. A separate 1k-cell engineering smoke with reduced training repetitions and a 6 ms cue yielded chance-level predictions; the cue was extended to 40 ms for a development pilot on seed 11. Seed 11 is excluded from confirmatory results. Cross three sizes and three mechanisms for 45 primary conditions. A non-biological transition-frequency table trained on the same episodes is a data-matched reference.
 - **Primary outcomes:** successor accuracy (chance 0.25), response margin, original and reverse cycle accuracy before and after interference, retention ratio, plastic-weight bound fractions, excitatory/inhibitory rates, recruitment, 10 ms population-rate CV², numerical failures, wall time, neuron-steps/second, peak process RSS, and per-seed/per-size results.
 - **Ablations:** no-plasticity and symmetric-Hebbian controls are mandatory. Inhibitory plasticity and homeostasis are deferred until the core comparison is stable and interpretable.
 - **Scale protocol:** 10k, 50k, and 100k neurons with 32 edges/cell and five seeds. If resource use makes the full grid impractical, complete matched rules and seeds at smaller sizes first, report exclusions, and do not describe an incomplete sweep as complete.
@@ -40,10 +40,44 @@ Vogels et al. (2011) modeled inhibitory plasticity as a homeostatic mechanism fo
 
 ## Results
 
-The preregistered scale sweep has not run. The engineering smoke confirms the runner integration and finite-state path only; no learning or milestone claim is based on it.
+Confirmatory run: `runs/E0005_recurrent_temporal_association-20261201T081832-057713fa/`.
+
+| Measure | Result |
+|---|---:|
+| Conditions | 45 / 45 complete (3 sizes × 3 rules × 5 seeds) |
+| Metric events | 945 |
+| Total neuron-steps | 2,880,000,000 |
+| Numeric failures | 0 |
+| Wall time | 172.44 s |
+| Peak process RSS | 46,096,384 bytes |
+| Peak sampled CPU | 12.64% of total host capacity |
+| Mean edges / condition | 1,706,667 |
+| Metrics SHA-256 | `734d36ef0f72ac7e71abef0ab8dfc6eec0c83fc125b11d3f4a93ebfdea19766f` |
+
+Environment: Windows 11, Python 3.13.4, NumPy 2.3.0, psutil 7.2.2, pytest 8.4.2; Intel CPU, 8 logical CPUs, 16.95 GB RAM, 3.89 GB available at run start. The run record captures commit `cb94813cdfbac3df532453056b9e71c2697e24ff` with a clean tree.
+
+| Network size | Rule | Training accuracy | Original after interference | Reverse after interference | Mean elapsed / condition |
+|---:|---|---:|---:|---:|---:|
+| 10k | Pair STDP | 1.00 | 1.00 | 0.00 | 0.65 s |
+| 10k | Symmetric Hebbian | 0.30 | 0.55 | 0.45 | 0.76 s |
+| 10k | No learning | 0.40 | 0.40 | 0.30 | 0.50 s |
+| 50k | Pair STDP | 1.00 | 1.00 | 0.00 | 3.62 s |
+| 50k | Symmetric Hebbian | 0.55 | 0.30 | 0.70 | 3.78 s |
+| 50k | No learning | 0.30 | 0.30 | 0.45 | 2.86 s |
+| 100k | Pair STDP | 1.00 | 1.00 | 0.00 | 7.83 s |
+| 100k | Symmetric Hebbian | 0.65 | 0.65 | 0.35 | 7.95 s |
+| 100k | No learning | 0.40 | 0.40 | 0.20 | 6.44 s |
+
+Pair-STDP accuracy was 1.00 for every one of the five confirmatory seeds at all three sizes. It exceeded the symmetric Hebbian control by 0.70, 0.45, and 0.35 mean accuracy points at 10k, 50k, and 100k, and exceeded no-learning by 0.60, 0.70, and 0.60. It retained 1.00 original-cycle accuracy after the 20-repeat reverse-cycle interference at each size. The simple transition-frequency table scored 1.00 throughout, matching pair-STDP on this task.
+
+Across recall conditions, pair-STDP mean excitatory rates were 4.45, 4.46, and 4.46 Hz at 10k, 50k, and 100k; inhibitory rates were 0.40, 0.41, and 0.40 Hz. No state or weight non-finite failures occurred. Pair-STDP plastic weights did not reach either bound. Symmetric Hebbian weights reached the upper bound on about half of event-to-event contacts. No-learning weights remained unchanged.
+
+The small smoke run and the separate cue-duration engineering pilot are described above; neither is included in the confirmatory statistics.
 
 ## Limitations and next decision
 
-This is a synthetic sequence-memory experiment, not language learning or evidence of semantic memory. Training presents event sequences without labels or teacher-modulated updates. Four event populations, a cycle task, selected LIF/STDP parameters, and a fixed random topology restrict external validity. The transition-frequency baseline is unusually strong on this deterministic task, so compare quality and cost against it. E0004 remains unchanged and does not count as E0005 evidence.
+The preregistered accuracy and interference thresholds were met at all three network sizes. This is evidence that the implemented pair-STDP update can shape cue-retrievable directed transitions in this synthetic recurrent network and remain stable under the tested activity regime. The result is bounded: the transition-frequency table also achieved 1.00 accuracy at much lower complexity, so the experiment does not establish an advantage in data efficiency, compute efficiency, or generality. The no-learning control was variable across seeds, and symmetric Hebbian sometimes reached moderate accuracy, which shows that random topology and task setup contribute to performance.
 
-The CPU-first project scope is confirmed. Automated checks and smoke integration pass. Next, execute the committed full scale configuration from a clean code revision and replace this pending section with actual results, costs, limitations, and next decision.
+This is a synthetic sequence-memory experiment, not language learning or evidence of semantic memory. It uses four event populations, one cycle per seed, selected LIF/STDP parameters, and a fixed random topology. The interference test uses one reversed-cycle exposure budget and does not test long-term consolidation. E0004 remains unchanged and does not count as E0005 evidence.
+
+Keep Milestone 3 in progress. Next compare another plasticity family, such as reward-modulated STDP with eligibility traces, and measure homeostatic stabilization/retention under matched network and data budgets. Do not advance to language modeling until the broader mechanism comparisons and milestone exit criteria have evidence.

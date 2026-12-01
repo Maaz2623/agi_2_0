@@ -8,3 +8,4 @@
 - Scientific benchmarks and datasets are still unselected; the benchmark harness has only synthetic test fixtures.
 - Data sources, licenses, partitions, and contamination checks have not been selected.
 - E0004's synthetic independent-synapse result is not network task learning. Its low-noise weights saturate, and the scalar held-out timing metric does not establish generalization to unseen intervals.
+- E0005 tests only a seeded four-event cycle with fixed random topology and one reversed-cycle interference exposure. A simple transition-frequency table matched pair-STDP's perfect accuracy; this experiment does not show better data or compute efficiency, broad sequence generalization, or language capability.

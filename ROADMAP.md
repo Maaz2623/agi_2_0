@@ -30,13 +30,13 @@ Milestones 4–13 remain as defined in `Agents.md`. They must not be advanced by
 **GPU need:** No; both experiments ran on CPU.
 **Evidence:** E0002 characterized rate, LIF, and Izhikevich candidate populations up to 100k units across eight temporal drives (288 conditions, 23.184B neuron-steps, zero numerical failures). E0003 then tested sparse recurrent E/I LIF networks through 50k cells and 1.6M directed edges (432 conditions, 8.784B neuron-steps, zero numerical failures). It demonstrated downstream signal propagation and measured activity, stability, synchrony proxy, CPU time, and RAM over multiple sizes, seeds, stimuli, coupling values, and inhibitory gains. Some strong-coupling/weak-inhibition conditions produced excessive rates above 100 Hz; this is documented as a stability-envelope limitation, not a success. See the [E0002 record](experiments/E0002_temporal_population_scale.md) and [E0003 record](experiments/E0003_sparse_ei_propagation.md).
 
-**Next:** E0005 tests plastic recurrent learning on a randomized temporal cycle at 10k, 50k, and 100k cells. No training GPU is planned; compute will be reassessed if measured workload requires it.
+**Evidence:** E0005 has completed the first CPU network-learning study in Milestone 3. See its outcome below. No training GPU was needed; compute will be reassessed if a measured workload requires it.
 
 ## Milestone 3 — Synaptic learning foundation
 
 **Status:** In progress.
-**Evidence to date:** E0004 completed 243 independent-synapse conditions through 100k synapses with zero numeric failures. Pair-STDP separated assigned synthetic order groups, but weights saturated at low noise and the held-out timing score is not a valid generalization test. The symmetric Hebbian and no-learning controls remained near chance. E0004 does not meet Milestone 3 exit criteria because no recurrent task, retention, or stability under learning has been demonstrated.
-**Next:** Run implemented and preregistered E0005 on 10k/50k/100k CPU networks with five seeds, pair STDP and matched no-learning/order-insensitive controls, a transition-frequency baseline, interference/retention, stability, and compute measurements. Advance only when network learning, stability, and retention have evidence.
+**Evidence to date:** E0004 completed 243 independent-synapse conditions through 100k synapses with zero numeric failures; it supports synthetic order separation but not held-out timing generalization. E0005 completed 45 recurrent-network conditions at 10k/50k/100k cells across five seeds and three rules, totaling 2.88B neuron-steps with zero numerical failures. Pair-STDP scored 1.00 successor accuracy at every scale and after the tested reverse-cycle interference, exceeding both neural controls. The transition-frequency table also scored 1.00. Activity stayed finite and moderate, and pair-STDP weights did not saturate. This is evidence of learning on one synthetic task, not language capability or a selected architecture.
+**Next:** Continue Milestone 3 by comparing reward-modulated STDP with eligibility traces, homeostasis, and longer/more varied interference under matched scale and data budgets. The milestone remains in progress until the broader mechanism interactions and retention claims are tested.
 
 ## Compute need by milestone
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Milestones 0–2 are evidence complete for CPU-first development; Milestone 3 is in progress. E0002 characterized rate, LIF, and Izhikevich populations; E0003 adds a sparse fixed-outdegree recurrent E/I LIF simulator; E0004 checks a local pair-STDP update on independent synthetic synapses. E0004 does not establish a task-capable learning architecture. No synaptic learning architecture has been selected.
+Milestones 0–2 are evidence complete for CPU-first development; Milestone 3 is in progress. E0002 characterized candidate units; E0003 measured sparse recurrent E/I propagation; E0004 checked pair-STDP on independent synthetic synapses; E0005 evaluated pair-STDP, symmetric Hebbian, and no-learning conditions in a 10k–100k recurrent sequence task. E0005 is evidence for one synthetic task only; no synaptic learning architecture has been selected.
 
 ## Proposed project layout
 

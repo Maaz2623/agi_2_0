@@ -269,8 +269,8 @@ For every experiment:
 10.  Advance only when the milestone exit criteria have evidence.
     
 
-## First project session
+## Current project continuation
 
-Start with Milestone 0 and Milestone 1 planning. Propose the clean directory structure, software architecture, experiment-record format, testing and reproducibility strategy, documentation templates, and initial setup tasks.
+Milestones 0–2 are complete for the CPU-first scope; Milestone 3 is in progress. Continue one researched, preregistered experiment at a time. The current next decision is to compare reward-modulated STDP/eligibility traces and homeostatic stabilization against the E0005 pair-STDP baseline, with large-scale CPU sweeps and documented resource costs.
 
 Do not begin implementing the 100-million-parameter model yet. Do not jump to language modeling before the experimental foundation and preceding learning mechanisms have been tested. Keep the original AGI-LAB untouched and use it as a reference library for ideas that must be reproduced and verified.
