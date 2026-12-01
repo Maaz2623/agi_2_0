@@ -1,6 +1,6 @@
 # Roadmap
 
-Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestones 0–3 are evidence complete for the current CPU-first research foundation. GPU execution is deferred unless measured CPU workloads require it.
+Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestones 0–3 are evidence complete for the current CPU-first research foundation; Milestone 4 is in progress. GPU execution is deferred unless measured CPU workloads require it.
 
 ## Milestone 0 — Clean research project and governance
 
@@ -22,7 +22,7 @@ Completed: configuration validation, seed control, run metadata, structured metr
 
 ## Later milestones
 
-Milestones 4–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
+Milestones 5–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
 
 ## Milestone 2 — Neural computation
 
@@ -40,6 +40,12 @@ E0008 completed the preregistered 105-condition online-spiking sweep over 10k/50
 
 **Scope boundary:** Evidence completion does not mean every mechanism is optimized or validated beyond the tested settings. The frequency-table baseline remains stronger than the online neural learner; delayed reward eligibility failed on E0008; E0008 itself did not measure post-training retention; and no language capability has been demonstrated. Continue these as open research questions under later milestones. E0008's 128 training examples per seed are enough for this mechanism comparison, not a broad generalization claim. See the per-seed methods and limitations in the linked experiment records.
 
+## Milestone 4 — Credit assignment and delayed learning
+
+**Status:** In progress; E0009 preregistered, implementation pending.
+**Exit criteria:** The system learns from delayed outcomes on controlled tasks, and credit-assignment efficiency, stability, and scaling behavior are compared across methods.
+**First study:** E0009 asks whether a learned context-conditioned reward-prediction error improves local spike eligibility when delayed outcomes are interrupted by distractor activity. It compares raw reward modulation, context-RPE modulation, reward-time-only activity, REINFORCE with a context baseline, a tabular learner, and an untrained control. Its randomly generated reward map is hidden from learners. The preregistered CPU design covers 10k/50k/100k populations and five seeds; confirmation begins only after implementation tests and a separate engineering pilot. E0009 tests single pending outcomes, not overlapping reward queues; additional Milestone 4 studies will be needed for broader credit assignment mechanisms.
+
 ## Compute need by milestone
 
 CPU is the required and validated path. GPU/Colab will be considered only if an experiment's measured CPU runtime or memory blocks the planned work.
@@ -50,7 +56,7 @@ CPU is the required and validated path. GPU/Colab will be considered only if an 
 | 1 — Experimental foundation | No, unless CPU limits emerge | Runner, profiling, benchmarks, tests, and infrastructure scale checks run on CPU. |
 | 2 — Neural computation | No | Completed CPU population and recurrent-network tests from 1k to 100k units, reporting resource use and high-activity limits. |
 | 3 — Synaptic learning | No for current work | Broad, multi-seed learning-rule experiments on CPU at 10k–100k cells; consider GPU only if measured CPU runtime or memory blocks the planned experiment. |
-| 4 — Credit assignment | No for initial work | Small delayed-learning tasks on CPU. |
+| 4 — Credit assignment | No for current work | E0009 preregisters 10k–100k CPU networks, five seeds, three delays, distractor activity, and matched experience budgets. |
 | 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |
 | 6 — Temporal processing | No for initial work | CPU sequence and context experiments at measured sizes. |
 | 7 — Memory and consolidation | No for initial work | CPU retrieval, retention, and interference experiments. |

@@ -1,0 +1,42 @@
+# Experiment E0009: Context-conditioned reward prediction for delayed local credit
+
+## Status and metadata
+
+- Status: preregistered; implementation and engineering pilot pending
+- Date: 2026-12-01
+- Milestone: 4 — Credit assignment and delayed learning
+- Code revision: pending implementation commit; this protocol is committed before the confirmatory run
+
+## Research question and prior work
+
+**Question:** On a seed-randomized contextual reward task, does a learned context-conditioned reward prediction error improve online local eligibility learning when scalar outcomes are delayed and distractor activity intervenes, compared with raw global reward, reward-time-only local activity, and a conventional policy-gradient learner?
+
+Izhikevich (2007) modeled how a synaptic trace of recent spike timing could remain eligible for seconds and be modulated by later dopamine-like signals. This motivates a local eligibility trace, but does not establish that one exponential trace works under arbitrary activity or tasks. [Primary study](https://doi.org/10.1093/cercor/bhl152). Frémaux, Sprekeler, and Gerstner (2010) analyze conditions for reward-modulated STDP to support behavior across stimuli, including the role of reward-prediction baselines. This motivates testing a learned context value rather than assuming raw scalar reward is informative. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6634722/). Williams (1992) derives REINFORCE-style updates whose expected direction follows expected reinforcement gradients for stated conditions, providing a conventional stochastic policy-gradient comparison. [Primary study](https://doi.org/10.1007/BF00992696). Bellec et al. (2019/2020) separate forward-computed local synaptic eligibility from a neuron-specific learning signal in e-prop, motivating future comparisons of learning-signal pathways; E0009 tests a scalar reward-prediction-error signal first and does not claim to implement e-prop. [Primary paper](https://arxiv.org/abs/1901.09049).
+
+**Known:** E0006 learned a scripted four-event task with explicit reward labels, but the same-data table tied it. E0008's reward-modulated eligibility stayed near chance on a harder online association task; it used a scalar outcome without a learned context-conditioned value baseline or intervening distractor events. **Uncertain:** Whether a learned baseline makes reward modulation informative in a stochastic choice task; whether local eligibility protects credit assignment from intervening activity and longer delays; how its sample efficiency, stability, and scaling compare with a conventional policy-gradient baseline. **Hypotheses:** (1) local eligibility with context-conditioned reward prediction error exceeds raw-reward local eligibility by ≥0.10 held-out optimal-action accuracy at a 1,000 ms delay for at least two population sizes; (2) at 1,000 ms, that method loses ≤0.10 accuracy relative to its zero-delay condition at at least two sizes; (3) it exceeds reward-time-only local learning by ≥0.10 at 1,000 ms for at least two sizes; (4) the conventional policy-gradient comparison is within 0.10 accuracy of local context-RPE eligibility at zero delay, with efficiency and cost reported independently. Thresholds are frozen before the confirmatory sweep.
+
+## Method
+
+- **Task:** For each confirmatory seed, generate eight contexts and four actions. Randomly assign one optimal action per context. The hidden reward map is independent by seed. The optimal action yields reward +1 with probability 0.8 and −1 otherwise; each other action yields +1 with probability 0.2 and −1 otherwise. Every learner chooses actions and receives only its sampled scalar reward; the hidden map and optimal-action labels are never passed to the learner. Evaluation reports optimal-action selection and reward on independent outcome draws.
+- **Training and held-out evaluation:** 256 training choices per seed and method, followed by 128 independent held-out action probes per context. Methods share the seed-specific reward map and task schedule; held-out probes do not update model parameters or critic values. Training episodes per optimal-action context, reward trajectory, and held-out performance are all reported. This finite synthetic task is a controlled credit-assignment test, not language or broad representation evaluation.
+- **Delay/interference:** Reward arrives after 0, 250, or 1,000 ms. For nonzero delays, four randomly selected distractor-context pulses drive the network before the outcome. Eligibility decays according to elapsed simulated time; intervening distractor spikes can create competing eligibility. Time between events is advanced analytically rather than integrating every idle millisecond. Only one outcome is pending at once, so overlapping reward queues are outside this experiment.
+- **Mechanisms:** (a) no-learning/random policy control; (b) online local reward-modulated spike eligibility with raw ±1 reward; (c) the same local eligibility gated by reward minus a learned context-conditioned value baseline; (d) local reward-time activity without a retained eligibility trace; (e) REINFORCE-style policy gradient with a context value baseline; and (f) a tabular context-action reward-mean baseline. Neural methods use the same sparse 80/20 E/I LIF populations and action readout. The policy-gradient and table baselines receive the same sampled actions, rewards, episode count, and delay schedule; they are run once per seed/delay rather than redundantly for each neural population size.
+- **Scale and seeds:** 10k/50k/100k neural populations, out-degree 32, five confirmatory seeds [4109, 4211, 4327, 4421, 4523], 256 training choices and 1,024 held-out probes per seed. CPU only. The confirmatory matrix is 180 neural conditions (four neural methods × three sizes × three delays × five seeds) plus 30 non-neural baseline conditions (two methods × three delays × five seeds), 210 conditions total.
+- **Controls:** Same random reward map and episode budget per seed across methods; initialization, action sampling, distractors, and reward outcomes use declared deterministic substreams. Each method samples its own actions and receives outcomes for those actions; no method is forced to replay another learner's actions. No hidden labels, grammar, action answer map, or hand-authored stimulus-response behavior is provided to any learner. The evaluator alone uses the hidden optimal-action map to score generalization.
+- **Primary outcomes:** Held-out optimal-action accuracy and realized reward; learning curves; training choices to 60% optimal-action accuracy if reached; reward-modulator / baseline errors; eligibility magnitude and decay; weight-bound fractions; finite-state failures; firing rates/recruitment; parameter counts; neuron-steps; wall time; throughput; and peak RSS. Report every seed, size, method, and delay. Compare neural and non-neural methods at identical experience counts and clearly distinguish compute costs.
+- **Decision rule:** Assess only the frozen thresholds above. Report any failures, floor effects, or baseline advantages; do not tune on held-out outcomes. A positive result is evidence for this synthetic stochastic task only.
+
+## Reproduction
+
+- Exact confirmatory command: `agi-lab run configs/credit_assignment_contextual_reward.toml`
+- Planned engineering: focused component tests, full project test suite, and a separate non-confirmatory runner smoke configuration before the confirmatory run.
+- Data: generated per-seed stochastic reward maps and sampled reward outcomes; no external dataset or license. Persist the generation configuration and seeds, not learner-visible hidden maps in training artifacts.
+- Confirmatory results and environment: pending.
+
+## Results
+
+No confirmatory results are claimed. This file is the preregistered plan.
+
+## Limitations and next decision
+
+The controlled eight-context/four-action task isolates delayed credit assignment but is much narrower than language or open-ended behavior. The policy-gradient baseline has a different, much smaller parameterization than the LIF populations; report sizes and compute rather than imply parameter-matched equivalence. Only one reward may be pending, so the experiment does not test overlapping temporal assignments. The scalar reward distribution and random map are synthetic. If engineering pilots reveal a correctness or stability issue, document a revised protocol and new confirmatory revision before inspecting confirmatory held-out results.

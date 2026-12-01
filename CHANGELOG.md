@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Started Milestone 4 on `work/m4-credit-assignment`; researched and preregistered E0009 to compare local eligibility with raw reward and context-conditioned reward prediction error under delayed feedback and distractor activity, against REINFORCE, a tabular learner, and no-learning at large CPU scales. No implementation or confirmatory result is claimed yet.
 - Audited E0004's actual run: pair-STDP separated the synthetic assigned order groups, but low-noise weights saturated and the scalar held-out timing metric does not demonstrate generalization.
 - Updated the project charter per user direction: CPU is the current required path, experiments should scale broadly within measured local resources, and GPU/Colab is deferred unless CPU becomes a practical blocker. The charter continuation now points to broader Milestone 3 mechanism comparisons.
 - Implemented and completed E0005: 45 recurrent LIF conditions across 10k–100k cells, five seeds, and three mechanisms; pair-STDP reached 1.00 successor accuracy at all sizes and after reverse-cycle interference, matching the transition-frequency baseline. 2.88B neuron-steps, zero numeric failures, 172.44 s, 46.1 MB peak RSS.

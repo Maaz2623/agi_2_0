@@ -4,7 +4,7 @@ AGI-LAB 2.0 is a research project investigating language learning through biolog
 
 ## Current status
 
-Milestones 0–3 are evidence complete for the current CPU-first research foundation. E0005–E0008 compare STDP, Hebbian learning, reward eligibility, synaptic scaling, and adaptive thresholds on synthetic tasks at 10k–100k CPU scales. E0008 found that online pair-STDP learns random seed-specific associations from network-generated spikes, but remains below the same-data frequency learner; delayed reward eligibility failed on that online task. Synaptic scaling reduced bound saturation, and adaptive thresholds reduced activity with an accuracy trade-off. These are bounded mechanism results, not language capability. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
+Milestones 0–3 are evidence complete for the current CPU-first research foundation. Milestone 4 is in progress: E0009 is preregistered to test context-conditioned reward prediction error and local eligibility under delayed outcomes with distractor activity, against reward-time updates, policy-gradient, tabular, and no-learning baselines. E0005–E0008 compare STDP, Hebbian learning, reward eligibility, synaptic scaling, and adaptive thresholds on synthetic tasks at 10k–100k CPU scales. These are bounded mechanism results, not language capability. No language training pipeline or language benchmark result exists yet. `Agents.md` is the project charter and controls scope and research practice.
 
 ## Quick start
 
