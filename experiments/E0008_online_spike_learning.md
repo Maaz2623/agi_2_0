@@ -2,10 +2,10 @@
 
 ## Status and metadata
 
-- Status: preregistered; development pilot and engineering checks complete; confirmatory sweep pending
+- Status: confirmatory sweep complete; pair-STDP, scaling, and adaptive-threshold findings supported in part; reward-eligibility learning hypothesis not supported
 - Date: 2026-12-01
 - Milestone: 3 — Synaptic learning foundation
-- Code revision: pending implementation commit (preregistration committed as `101c564` before the confirmatory run)
+- Code revision: `f1a838f83f443e579ddc7603c07eb932c1d085f5` (clean working tree; preregistration commit `101c564` preceded implementation and confirmation)
 
 ## Research question and prior work
 
@@ -38,8 +38,25 @@ Bi and Poo (1998) measured synaptic changes dependent on the relative timing of 
 
 ## Results
 
-No confirmatory outcome is claimed yet. The code has passed the complete engineering suite and the small runner smoke check; the large confirmatory sweep has not started.
+The confirmatory run completed all 105 conditions with zero numerical failures. It processed 51.6096B simulated neuron-steps in 3,700.90 s wall time (3,699.66 s summed condition time); peak process RSS was 48,345,088 bytes. CPU sampling was available; peak sampled CPU was 12.525% of the eight-core system capacity. The environment was Windows 11, Python 3.13.4, NumPy 2.3.0, on an Intel Family 6 Model 142 CPU. The raw machine-readable record is [`run.json`](../runs/E0008_online_spike_learning-20261201T094954-0f9e7fd3/run.json); its 2,310 metric events are in [`metrics.jsonl`](../runs/E0008_online_spike_learning-20261201T094954-0f9e7fd3/metrics.jsonl).
+
+Held-out sampled-successor accuracy is reported as mean ± sample SD across five independent seeds. The table baseline was trained on the same 128 sampled training examples and averaged 0.814 held-out accuracy at each population size. Chance under the seven-candidate readout is 0.143.
+
+| Population | No learning | Pair-STDP | STDP + scaling | STDP + adaptive threshold | Hebbian | Reward trace, 0 ms | Reward trace, 1,000 ms | Frequency table |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10k | 0.091 ± 0.057 | 0.725 ± 0.107 | 0.583 ± 0.171 | 0.491 ± 0.140 | 0.567 ± 0.094 | 0.058 ± 0.048 | 0.077 ± 0.055 | 0.814 |
+| 50k | 0.047 ± 0.034 | 0.759 ± 0.152 | 0.759 ± 0.152 | 0.741 ± 0.193 | 0.519 ± 0.078 | 0.042 ± 0.037 | 0.041 ± 0.040 | 0.814 |
+| 100k | 0.155 ± 0.080 | 0.775 ± 0.118 | 0.773 ± 0.121 | 0.795 ± 0.075 | 0.613 ± 0.121 | 0.148 ± 0.070 | 0.139 ± 0.065 | 0.814 |
+
+**Preregistered decision outcomes:**
+
+1. **Pair-STDP:** Supported against the no-learning control at all three sizes; accuracy gains were 0.634, 0.712, and 0.620. It did not exceed the data-matched frequency table: mean gaps were −0.089, −0.055, and −0.039 at 10k/50k/100k.
+2. **Reward eligibility:** Not supported as a useful learner. Immediate reward was below no-learning at 10k and 50k and approximately tied at 100k; both reward conditions stayed near/below chance. The preregistered 1-second-versus-immediate difference was within 0.10 at every size, but this similarity at near-chance performance is not evidence that delayed reward successfully taught the task.
+3. **Synaptic scaling:** Supported for the prespecified combined lower+upper weight-bound fraction. At 10k/50k/100k, pair-STDP averaged 0.0487/0.0481/0.0479 bound fraction; scaling averaged 0.0172/0.0165/0.0165, a 64.7–65.7% reduction. Mean task accuracy also fell by 0.142 at 10k, while it was effectively unchanged at 50k and 100k. The frequency-table baseline remained higher.
+4. **Adaptive threshold:** Partially supported. Mean excitatory firing rate fell from 14.60/14.76/14.79 Hz for pair-STDP to 5.25 Hz at all sizes. Relative to pair-STDP, accuracy fell by 0.234 at 10k (outside the 0.05 tolerance), by 0.019 at 50k, and increased by 0.020 at 100k; thus the joint activity/accuracy criterion held at the two larger sizes only. Mean event-cell threshold reached 1.97 of the configured 2.0 maximum, so adaptation was close to its cap.
+
+The network learned from independent sampled experiences; it was never passed the hidden transition matrix, dominant successors, or a hand-authored answer rule. The generator and frequency learner used the source matrix only to produce examples and compute the matched baseline. The 128-example training budget made the frequency learner strong, and all neural rules remained below it. This establishes online task-specific learning under the tested setting, not broad generalization or language learning.
 
 ## Limitations and next decision
 
-This is a controlled random-association benchmark, not language modeling. One-hot event populations are an experiment input encoding, not a general-purpose representation. The random transition source may be solved by the frequency-table baseline. Training examples are limited in count by the cost of simulating 10k–100k LIF populations; report actual sample/compute budgets and resource costs. Even positive evidence would not complete every Milestone 3 mechanism or justify language capability claims.
+This is a controlled random-association benchmark, not language modeling. One-hot event populations are an experiment input encoding, not a general-purpose representation. The frequency table outperformed all neural methods, demonstrating that the current local learner is not competitive on this task. Reward eligibility did not learn usefully, adaptive thresholds approached their ceiling, and scaling's accuracy cost at 10k should not be hidden by the larger-scale results. The 128-example training and held-out sets and five seeds support a controlled mechanism study, not a broad generalization claim. E0008 alone does not test delayed retention or interference; the milestone retention evidence comes from E0005 and E0007's defined synthetic protocols. No result here supports language capability.

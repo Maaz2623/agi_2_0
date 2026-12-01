@@ -1,5 +1,17 @@
 # Benchmarks
 
+## E0008 online spike-driven association
+
+E0008 completed 105 CPU conditions across 10k/50k/100k E/I LIF networks, five seed-specific transition sources, six mechanisms, and seven method/delay settings; it processed 51.6096B neuron-steps with zero numerical failures in 3,700.90 s wall time and peaked at 48.35 MB RSS. Each seed used 128 training and 128 independent held-out examples. Mean held-out accuracy (five-seed mean ± sample SD) was:
+
+| Population | No learning | Pair-STDP | STDP + scaling | STDP + adaptive threshold | Symmetric Hebb | Reward eligibility, 0 ms | Reward eligibility, 1,000 ms | Frequency table |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10k | 0.091 ± 0.057 | 0.725 ± 0.107 | 0.583 ± 0.171 | 0.491 ± 0.140 | 0.567 ± 0.094 | 0.058 ± 0.048 | 0.077 ± 0.055 | 0.814 |
+| 50k | 0.047 ± 0.034 | 0.759 ± 0.152 | 0.759 ± 0.152 | 0.741 ± 0.193 | 0.519 ± 0.078 | 0.042 ± 0.037 | 0.041 ± 0.040 | 0.814 |
+| 100k | 0.155 ± 0.080 | 0.775 ± 0.118 | 0.773 ± 0.121 | 0.795 ± 0.075 | 0.613 ± 0.121 | 0.148 ± 0.070 | 0.139 ± 0.065 | 0.814 |
+
+Pair-STDP improved over no-learning at every scale, but the data-matched frequency learner remained stronger. Scaling reduced combined weight-bound fraction by about 65% at all sizes; at 10k it cost 0.142 accuracy, while larger scales retained pair-STDP accuracy. Adaptive thresholds reduced mean excitatory rate from about 14.7 Hz to 5.25 Hz; accuracy was within the preregistered 0.05 tolerance at 50k and 100k, but not 10k. Reward eligibility was near chance at every size; similar immediate/delayed scores therefore do not show successful delayed learning. No language claim follows from this synthetic random-association task. See [E0008](experiments/E0008_online_spike_learning.md) and the full [run record](runs/E0008_online_spike_learning-20261201T094954-0f9e7fd3/run.json).
+
 ## E0007 slow synaptic scaling
 
 E0007 completed 90 CPU conditions (10k/50k/100k cells, five new seeds, eligibility-only vs slow per-neuron scaling, 0/250/1,000 ms reward delays) with 100 training repetitions. Across conditions, eligibility-only weights had about 0.50 total bound fraction; scaling reduced this to about 0.14, a reduction over 70%, while cue-successor accuracy stayed at 1.00. The scaling rule lowered the immediate-reward response margin from roughly 0.47–0.49 Hz to 0.35–0.39 Hz. The transition-frequency table again scored 1.00. The run completed 1.92B neuron-steps in 475.58 s with zero numeric failures and peak RSS 47,398,912 bytes. This was synaptic-sum normalization, not measured firing-rate homeostasis; the task and table baseline limit claims. See [E0007](experiments/E0007_homeostatic_scaling.md) and its [run record](runs/E0007_homeostatic_scaling-20261201T085519-722d8b4a/run.json).
