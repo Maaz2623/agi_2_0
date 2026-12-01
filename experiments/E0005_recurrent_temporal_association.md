@@ -1,7 +1,7 @@
 # Experiment E0005: Recurrent temporal association with local plasticity
 
 ## Status and metadata
-- Status: preregistered for CPU execution; implementation pending
+- Status: implemented and component-verified; preregistered CPU scale sweep pending
 - Date: 2026-12-01
 - Code revision: pending
 - Owner: AGI-LAB 2.0
@@ -33,16 +33,17 @@ Vogels et al. (2011) modeled inhibitory plasticity as a homeostatic mechanism fo
 
 - Exact command: `agi-lab run configs/plasticity_recurrent_association.toml`
 - Configuration: `configs/plasticity_recurrent_association.toml`; values are frozen in the committed config.
-- Tests: pending implementation; component checks must cover timing sign, bounds, deterministic task/seed generation, no-update evaluation, network stability metrics, and run-record integration.
+- Tests: `python -m pytest -q` — 31 passed in 14.36 seconds. New checks cover timing sign, symmetric/no-learning controls, deterministic task/seed generation, bounds, numeric stability, and run-record integration.
+- Engineering smoke: `agi-lab run configs/plasticity_recurrent_association_smoke.toml` completed three 1k-cell rule conditions with zero numeric failures and wrote 63 metric events. Artifact: `runs/E0005_recurrent_temporal_association_smoke-20261201T081710-f40cb5e5/`. This is runner/component verification only; it is not included in the confirmatory results.
 - Data: generated synthetic event episodes; no external data/license applies. Record generator version, seeds, cycle mappings, and configuration in each run.
 - Environment: CPU only; record local CPU/RAM and runtime. GPU is deferred unless the measured run exceeds practical CPU resource limits.
 
 ## Results
 
-Not run. No implementation, test, or benchmark result is claimed.
+The preregistered scale sweep has not run. The engineering smoke confirms the runner integration and finite-state path only; no learning or milestone claim is based on it.
 
 ## Limitations and next decision
 
 This is a synthetic sequence-memory experiment, not language learning or evidence of semantic memory. Training presents event sequences without labels or teacher-modulated updates. Four event populations, a cycle task, selected LIF/STDP parameters, and a fixed random topology restrict external validity. The transition-frequency baseline is unusually strong on this deterministic task, so compare quality and cost against it. E0004 remains unchanged and does not count as E0005 evidence.
 
-The CPU-first project scope is confirmed. Implement the protocol, run automated checks, then execute the complete scale sweep if measured CPU resources allow it. Revise this record with actual commands, results, costs, limitations, and next decision.
+The CPU-first project scope is confirmed. Automated checks and smoke integration pass. Next, execute the committed full scale configuration from a clean code revision and replace this pending section with actual results, costs, limitations, and next decision.

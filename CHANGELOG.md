@@ -4,6 +4,7 @@
 
 - Audited E0004's actual run: pair-STDP separated the synthetic assigned order groups, but low-noise weights saturated and the scalar held-out timing metric does not demonstrate generalization. Milestone 3 is now recorded as in progress; E0005 is planned as a recurrent temporal-task study.
 - Updated the project charter per user direction: CPU is the current required path, experiments should scale broadly within measured local resources, and GPU/Colab is deferred unless CPU becomes a practical blocker.
+- Implemented the preregistered E0005 recurrent LIF temporal-association runner, three learning conditions, a transition-frequency reference, scale configuration, and component/run-record checks. The full 10k–100k sweep remains pending.
 
 - Added Milestone 1 TOML configuration, seeded experiment runner, JSON/JSONL records, environment capture, optional CPU/RAM profiling, CLI, and an infrastructure smoke target.
 - Historical change: project scope was temporarily narrowed to CPU-only and GPU probing was removed. The current user-approved scope is CPU-first with GPU deferred unless measured need arises; see D-002.

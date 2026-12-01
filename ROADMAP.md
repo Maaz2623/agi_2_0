@@ -36,7 +36,7 @@ Milestones 4–13 remain as defined in `Agents.md`. They must not be advanced by
 
 **Status:** In progress.
 **Evidence to date:** E0004 completed 243 independent-synapse conditions through 100k synapses with zero numeric failures. Pair-STDP separated assigned synthetic order groups, but weights saturated at low noise and the held-out timing score is not a valid generalization test. The symmetric Hebbian and no-learning controls remained near chance. E0004 does not meet Milestone 3 exit criteria because no recurrent task, retention, or stability under learning has been demonstrated.
-**Next:** Implement and run preregistered E0005, a recurrent temporal association task on 10k/50k/100k CPU networks with five seeds, pair STDP and matched no-learning/order-insensitive controls, a transition-frequency baseline, interference/retention, stability, and compute measurements. Advance only when network learning, stability, and retention have evidence.
+**Next:** Run implemented and preregistered E0005 on 10k/50k/100k CPU networks with five seeds, pair STDP and matched no-learning/order-insensitive controls, a transition-frequency baseline, interference/retention, stability, and compute measurements. Advance only when network learning, stability, and retention have evidence.
 
 ## Compute need by milestone
 
