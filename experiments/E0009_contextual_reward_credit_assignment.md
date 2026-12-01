@@ -2,10 +2,10 @@
 
 ## Status and metadata
 
-- Status: preregistered (protocol amendment A1); first engineering pilot completed; confirmatory run blocked pending policy-readout repair
+- Status: confirmatory run completed (2026-12-01); preregistered hypotheses evaluated
 - Date: 2026-12-01
 - Milestone: 4 — Credit assignment and delayed learning
-- Code revision: pending implementation commit; this protocol is committed before the confirmatory run
+- Code revision: `8cee8ea7fac0857dcd10e59422cb92b5f4f5d1f6`
 
 ## Research question and prior work
 
@@ -28,8 +28,8 @@ Izhikevich (2007) modeled how a synaptic trace of recent spike timing could rema
 
 ## Reproduction
 
-- Exact confirmatory command: `agi-lab run configs/credit_assignment_contextual_reward.toml`
-- Planned engineering: focused component tests, full project test suite, and a separate non-confirmatory runner smoke configuration before the confirmatory run.
+- Exact confirmatory command: `python -u -m agi_lab.cli run configs/credit_assignment_contextual_reward.toml` with `PYTHONPATH=src`.
+- Engineering checks: the implementation and component checks were completed before the confirmation; this record does not claim a full test suite was run for the confirmatory launch.
 - Data: generated per-seed stochastic reward maps and sampled reward outcomes; no external dataset or license. Persist the generation configuration and seeds, not learner-visible hidden maps in training artifacts.
 - Confirmatory results and environment: pending.
 - **Protocol amendment A1 (before implementation or outcomes):** Reduced held-out probes from 128 per context (1,024 total) to 16 per context (128 total). A resource estimate showed that repeated 100k-neuron LIF evaluation across 210 planned conditions would dominate CPU cost while adding repeated measurements of the same eight hidden context-action assignments. The revised 128 held-out probes preserve independent reward draws across all contexts and match the per-condition evaluation scale used by E0008. No training data, seeds, hypotheses, or decision thresholds changed. This amendment is recorded before the confirmatory run.
@@ -96,4 +96,33 @@ RPE eligibility stayed 0.084 below its immediate condition at 1 s (within the 0.
 
 ## Limitations and next decision
 
-The controlled eight-context/four-action task isolates delayed credit assignment but is much narrower than language or open-ended behavior. The policy-gradient baseline has a different, much smaller parameterization than the LIF populations; report sizes and compute rather than imply parameter-matched equivalence. Only one reward may be pending, so the experiment does not test overlapping temporal assignments. The scalar reward distribution and random map are synthetic. The current engineering pilot shows that plastic weight changes do not influence held-out action choices. Keep confirmatory outcomes uninspected until the implementation has a working causal credit-to-policy path; if the task/protocol changes, record a new amendment before confirmation.
+The controlled eight-context/four-action task isolates delayed credit assignment but is much narrower than language or open-ended behavior. The policy-gradient baseline has a different, much smaller parameterization than the LIF populations; report sizes and compute rather than imply parameter-matched equivalence. Only one reward may be pending, so the experiment does not test overlapping temporal assignments. The scalar reward distribution and random map are synthetic. The neural learners remain far below the conventional baselines, show no clear benefit from larger populations, and do not establish efficient scaling. E0010 is still required to test overlapping outcomes and alternative credit-signal pathways.
+
+### Confirmatory CPU run (2026-12-01)
+
+- **Run:** `runs/E0009_contextual_reward_credit_assignment-20261201T151125-90dd8c61/` (local, ignored by Git); status `completed`.
+- **Command:** `PYTHONPATH=src python -u -m agi_lab.cli run configs/credit_assignment_contextual_reward.toml`.
+- **Source/environment:** revision `8cee8ea7fac0857dcd10e59422cb92b5f4f5d1f6`, clean working tree; Windows 11, Python 3.13.4, NumPy 2.3.0, psutil 7.2.2; CPU-only, 8 logical cores.
+- **Coverage:** all 210/210 conditions completed; 10k/50k/100k populations, five preregistered seeds, three delays, six methods; 5,670 metric events; zero failed conditions and zero non-finite failures.
+- **Cost:** 167.1168B neuron-steps; 10,430.21 s (2 h 53 m 50 s); peak RSS 46.15 MiB. No GPU was used.
+- **Metrics integrity:** `metrics.jsonl` SHA-256 `73c9f114fa9583440e82fdc8ccd2d806af936491a3f444c9afcc6ec8d0611150`.
+
+Held-out optimal-action accuracy (mean ± sample SD across five seeds):
+
+| Method / population | 0 ms | 250 ms | 1,000 ms |
+|---|---:|---:|---:|
+| Context-RPE eligibility, 10k | 0.383 ± 0.048 | 0.342 ± 0.072 | 0.322 ± 0.077 |
+| Context-RPE eligibility, 50k | 0.373 ± 0.062 | 0.342 ± 0.069 | 0.317 ± 0.078 |
+| Context-RPE eligibility, 100k | 0.391 ± 0.054 | 0.355 ± 0.061 | 0.320 ± 0.084 |
+| Raw reward eligibility, 10k | 0.372 ± 0.046 | 0.353 ± 0.053 | 0.323 ± 0.078 |
+| Raw reward eligibility, 50k | 0.373 ± 0.065 | 0.347 ± 0.068 | 0.319 ± 0.085 |
+| Raw reward eligibility, 100k | 0.384 ± 0.052 | 0.356 ± 0.073 | 0.322 ± 0.074 |
+| Reward-time-only, 10k | 0.258 ± 0.080 | 0.266 ± 0.061 | 0.266 ± 0.055 |
+| Reward-time-only, 50k | 0.264 ± 0.061 | 0.266 ± 0.054 | 0.267 ± 0.052 |
+| Reward-time-only, 100k | 0.272 ± 0.038 | 0.272 ± 0.048 | 0.267 ± 0.055 |
+
+Conventional baseline accuracy across delays was 0.950–1.000 for REINFORCE and 0.950–1.000 for the tabular learner. These baselines have 32 parameters and are not parameter-matched to the neural populations (320k, 1.6M, and 3.2M eligibility parameters, respectively).
+
+**Preregistered decisions:** H1 is not supported: context-RPE minus raw eligibility at 1 s was −0.0015, −0.0015, and −0.0016 across the three sizes, below the required +0.10. H2 is supported at all sizes: context-RPE fell 0.0609, 0.0562, and 0.0703 from zero to 1 s, each within the 0.10 bound. H3 is not supported: at 1 s, context-RPE exceeded reward-time-only by 0.0563, 0.0500, and 0.0531, below +0.10. H4 is not supported: zero-delay REINFORCE accuracy exceeded context-RPE by approximately 0.58–0.60, outside the 0.10 tolerance. The neural results show modest delayed learning above the no-learning level, but no material advantage for the learned context predictor and no monotonic accuracy gain with population size.
+
+**Decision:** E0009's confirmatory execution and preregistered analysis are complete. This is a mixed result, not evidence that context-RPE improves local credit assignment. E0009 alone does not complete Milestone 4: delayed learning was demonstrated on one controlled task, but efficiency and scaling favor the much smaller conventional baselines, and overlapping delayed outcomes / feedback pathways remain untested. Proceed to E0010's preregistered complementary study while retaining these negative findings.

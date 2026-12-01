@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Completed the E0009 confirmatory CPU sweep: 210/210 conditions across five seeds and 10k/50k/100k networks, 167.1168B neuron-steps, 10,430.21 s, zero failures. Context-RPE met the delay-retention tolerance but did not beat raw-reward eligibility or conventional baselines by preregistered margins. Milestone 4 remains in progress pending E0010 and broader efficiency/scaling evidence.
 - Started Milestone 4 on `work/m4-credit-assignment`; researched and preregistered E0009. After correcting the context-action readout, a five-development-seed 10k CPU matrix produced above-chance learning but remained below preregistered margins and conventional baselines. Multiscale confirmation and broader Milestone 4 studies remain pending; see E0009.
 - Audited E0004's actual run: pair-STDP separated the synthetic assigned order groups, but low-noise weights saturated and the scalar held-out timing metric does not demonstrate generalization.
 - Updated the project charter per user direction: CPU is the current required path, experiments should scale broadly within measured local resources, and GPU/Colab is deferred unless CPU becomes a practical blocker. The charter continuation now points to broader Milestone 3 mechanism comparisons.
