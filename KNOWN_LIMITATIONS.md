@@ -1,5 +1,7 @@
 # Known limitations
 
+- E0009's first 10k pilot changed synaptic weights without changing choices. A revised five-development-seed 10k matrix with a synaptic-population readout reached 0.384 immediate and 0.300 at 1 s for context-RPE eligibility, but remained far below REINFORCE/table (0.975–1.000), did not beat raw reward at 1 s, and has no scaling evidence. The confirmatory 10k/50k/100k matrix remains required; neither the method nor milestone is complete. See [E0009](experiments/E0009_contextual_reward_credit_assignment.md).
+
 - E0002/E0003 use synthetic drives and simplified rate, LIF, and Izhikevich units; E0003's sparse recurrent network is LIF only. No synaptic learning mechanism or training dataset has been evaluated yet.
 - The 100M parameter target is aspirational and has no demonstrated feasibility or capability claim.
 - The benchmark harness is task-agnostic infrastructure and has only synthetic unit fixtures; no scientific benchmark protocol or dataset is selected.

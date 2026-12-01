@@ -1,10 +1,10 @@
-# CPU-only development (current project scope)
+# CPU development and Colab
 
-CPU is the required and validated development path. GPU/Colab is deferred unless measured CPU runtime or memory becomes a practical blocker. The CPU runner records CPU/platform and available RAM; installing the optional `profile` extra enables process-level CPU and RAM sampling through `psutil`.
+CPU remains the validated execution path. Colab notebooks are now part of the workflow for long-running studies and durable artifacts. The current E0009 LIF implementation uses NumPy and therefore remains CPU-only even on a GPU runtime. The full 10k/50k/100k, five-seed E0009 matrix is estimated at 1–2 hours on CPU from the measured pilot, which justifies a GPU implementation study; do not claim GPU speedup until a CUDA backend is implemented and compared against CPU on fixed seeds. The CPU runner records CPU/platform and available RAM; installing the optional `profile` extra enables process-level CPU and RAM sampling through `psutil`.
 
 ## GPU/Colab status
 
-No GPU backend is currently required. Reconsider one only after a representative experiment records that CPU runtime or memory blocks the planned study. Any future GPU path should remain optional and preserve the CPU setup.
+No GPU backend is currently implemented. Use [the E0009 Colab notebook](notebooks/E0009_colab.ipynb) for the reproducible Colab entry point. Any future GPU path must remain optional, preserve CPU reproducibility, and demonstrate matched outputs plus measured speed, memory, and stability.
 
 ## Install and run
 

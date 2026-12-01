@@ -42,9 +42,9 @@ E0008 completed the preregistered 105-condition online-spiking sweep over 10k/50
 
 ## Milestone 4 — Credit assignment and delayed learning
 
-**Status:** In progress; E0009 preregistered, implementation pending.
+**Status:** In progress; E0009 preregistered and implemented. Five-development-seed 10k validation shows above-chance learning through 1 s, but context-RPE does not beat raw eligibility or conventional baselines by the preregistered margins. The confirmatory multiscale matrix and complementary delayed-credit comparisons remain outstanding.
 **Exit criteria:** The system learns from delayed outcomes on controlled tasks, and credit-assignment efficiency, stability, and scaling behavior are compared across methods.
-**First study:** E0009 asks whether a learned context-conditioned reward-prediction error improves local spike eligibility when delayed outcomes are interrupted by distractor activity. It compares raw reward modulation, context-RPE modulation, reward-time-only activity, REINFORCE with a context baseline, a tabular learner, and an untrained control. Its randomly generated reward map is hidden from learners. The preregistered CPU design covers 10k/50k/100k populations and five seeds; confirmation begins only after implementation tests and a separate engineering pilot. E0009 tests single pending outcomes, not overlapping reward queues; additional Milestone 4 studies will be needed for broader credit assignment mechanisms.
+**First study:** E0009 asks whether context-RPE improves local eligibility with delayed outcomes and distractor activity; its random map is hidden. Following balanced random projections and a synaptic-population readout, a five-development-seed 10k validation completed 90/90 conditions (560.22 s, 10.44B neuron-steps, 47.1 MB peak RSS, zero numerical failures). Context-RPE accuracy averaged 0.384/0.336/0.300 at 0/250/1,000 ms, versus raw reward 0.361/0.338/0.295; REINFORCE and table were 0.975–1.000. Hypotheses 1, 3, and 4 are not supported in development; hypothesis 2 is supported at 10k only. The preregistered confirmation covers 10k/50k/100k and five reserved seeds. E0009 tests one pending outcome, not overlapping reward queues; further studies are needed for broader M4 coverage.
 
 ## Compute need by milestone
 

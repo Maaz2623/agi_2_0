@@ -11,6 +11,7 @@ Each run records a unique experiment/run ID, Git revision and dirty state when a
 - Keep generated run outputs separate from source and data manifests.
 - Repeat smoke runs to check metadata and execution consistency; report when exact numerical determinism is not available.
 - Maintain the documented CPU setup and record resource costs for every scientific experiment. Add GPU-specific reproducibility only if measured CPU limits require an accelerator.
+- `notebooks/E0009_colab.ipynb` is the Colab entry point for the delayed-credit study. The current NumPy LIF implementation is CPU-only; a Colab GPU runtime does not accelerate it. The notebook records this explicitly and preserves development/confirmatory separation. A GPU backend must be implemented and benchmarked before using it for result-producing runs.
 
 ## Validated local path
 
