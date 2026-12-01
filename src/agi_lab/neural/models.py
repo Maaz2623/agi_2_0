@@ -107,14 +107,16 @@ def simulate_population(
     bin_count = math.ceil(drive_envelope.size / bin_steps)
     rate_trace = np.zeros(bin_count, dtype=np.float64)
     drive_trace = np.zeros(bin_count, dtype=np.float64)
+    rate_sum_per_neuron = np.zeros(n, dtype=np.float64)
     gain = np.clip(rng.normal(1.0, heterogeneity, n), 0.25, 1.75)
     alive = np.ones(n, dtype=bool)
     spike_total = 0
     neuron_spike_counts = np.zeros(n, dtype=np.uint32)
     silent_or_low_count: np.ndarray | None = None
-    isi_sum = 0.0
-    isi_sq_sum = 0.0
-    isi_count = 0
+    isi_sum = np.zeros(n, dtype=np.float64)
+    isi_sq_sum = np.zeros(n, dtype=np.float64)
+    isi_count = np.zeros(n, dtype=np.uint32)
+    interval_count_total = 0
     short_isi_count = 0
     last_spike = np.full(n, -1.0, dtype=np.float64)
     finite_failures = 0
@@ -135,6 +137,7 @@ def simulate_population(
                 rate_state[invalid] = 0.0
             rate_state[~alive] = 0.0
             max_abs_state = max(max_abs_state, float(rate_state.max(initial=0.0)))
+            rate_sum_per_neuron += rate_state
             bin_index = min(step // bin_steps, bin_count - 1)
             rate_trace[bin_index] += float(rate_state.mean())
             drive_trace[bin_index] += float(envelope)
@@ -164,9 +167,11 @@ def simulate_population(
                 has_last = last_spike[spike_indices] >= 0
                 intervals = step * dt_ms - last_spike[spike_indices]
                 observed = intervals[has_last]
-                isi_sum += float(observed.sum())
-                isi_sq_sum += float(np.square(observed).sum())
-                isi_count += int(observed.size)
+                observed_indices = spike_indices[has_last]
+                isi_sum[observed_indices] += observed
+                isi_sq_sum[observed_indices] += np.square(observed)
+                isi_count[observed_indices] += 1
+                interval_count_total += int(observed.size)
                 short_isi_count += int(np.count_nonzero(observed < 10.0))
                 last_spike[spike_indices] = step * dt_ms
                 voltage[spike_indices] = 0.0
@@ -209,9 +214,11 @@ def simulate_population(
                 has_last = last_spike[spike_indices] >= 0
                 intervals = step * dt_ms - last_spike[spike_indices]
                 observed = intervals[has_last]
-                isi_sum += float(observed.sum())
-                isi_sq_sum += float(np.square(observed).sum())
-                isi_count += int(observed.size)
+                observed_indices = spike_indices[has_last]
+                isi_sum[observed_indices] += observed
+                isi_sq_sum[observed_indices] += np.square(observed)
+                isi_count[observed_indices] += 1
+                interval_count_total += int(observed.size)
                 short_isi_count += int(np.count_nonzero(observed < 10.0))
                 last_spike[spike_indices] = step * dt_ms
                 voltage[spike_indices] = c[spike_indices]
@@ -230,13 +237,17 @@ def simulate_population(
     rate_trace /= bin_observations
     drive_trace /= bin_observations
     corr, lag_ms = _correlation_and_lag(rate_trace, drive_trace, bin_ms)
-    isi_mean = isi_sum / isi_count if isi_count else 0.0
-    isi_var = max(0.0, isi_sq_sum / isi_count - isi_mean * isi_mean) if isi_count else 0.0
-    isi_cv = math.sqrt(isi_var) / isi_mean if isi_mean > 0 else 0.0
+    has_repeated_intervals = isi_count > 1
+    isi_mean = np.divide(isi_sum, isi_count, out=np.zeros(n, dtype=np.float64), where=isi_count > 0)
+    isi_var = np.divide(isi_sq_sum, isi_count, out=np.zeros(n, dtype=np.float64), where=isi_count > 0) - np.square(isi_mean)
+    isi_var = np.maximum(isi_var, 0.0)
+    isi_cv_per_neuron = np.divide(np.sqrt(isi_var), isi_mean, out=np.zeros(n, dtype=np.float64), where=isi_mean > 0)
+    isi_cv_mean = float(np.mean(isi_cv_per_neuron[has_repeated_intervals])) if has_repeated_intervals.any() else 0.0
     mean_rate = float(np.mean(rate_trace)) if model == "rate" else float(mean_rate)
     if model == "rate":
-        silent_fraction = float(np.mean(silent_or_low_count))
-        high_rate_fraction = float(np.mean(rates > 100.0))
+        average_rates = rate_sum_per_neuron / drive_envelope.size
+        silent_fraction = float(np.mean(average_rates < 1.0))
+        high_rate_fraction = float(np.mean(average_rates > 100.0))
     else:
         individual_rates = neuron_spike_counts * 1000.0 / duration_ms
         silent_fraction = float(np.mean(neuron_spike_counts == 0))
@@ -248,8 +259,8 @@ def simulate_population(
         "mean_rate_hz": mean_rate,
         "response_correlation": corr,
         "response_lag_ms": lag_ms,
-        "isi_cv": isi_cv if model != "rate" else None,
-        "short_isi_fraction": short_isi_count / isi_count if isi_count else 0.0,
+        "isi_cv_mean": isi_cv_mean if model != "rate" else None,
+        "short_isi_fraction": short_isi_count / interval_count_total if interval_count_total else 0.0,
         "silent_or_low_fraction": silent_fraction,
         "high_rate_fraction": high_rate_fraction,
         "spike_count": spike_total if model != "rate" else None,

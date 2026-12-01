@@ -58,6 +58,8 @@ def test_candidate_models_process_heldout_drives_without_numeric_failures() -> N
         assert result["finite_failures"] == 0
         assert np.isfinite(result["mean_rate_hz"])
         assert np.isfinite(result["response_correlation"])
+        if model != "rate":
+            assert np.isfinite(result["isi_cv_mean"])
         assert 0 <= result["silent_or_low_fraction"] <= 1
         assert result["neuron_steps_per_second"] > 0
 
@@ -79,6 +81,13 @@ def test_cpu_scale_smoke_reaches_ten_thousand_units() -> None:
 def test_process_cpu_percentage_is_normalized_to_host_capacity() -> None:
     assert normalize_process_cpu_percent(800.0, logical_cpus=8) == 100.0
     assert normalize_process_cpu_percent(100.0, logical_cpus=8) == 12.5
+
+
+def test_rate_unit_quiet_fraction_uses_time_averaged_response() -> None:
+    envelope = np.zeros(1000, dtype=np.float64)
+    envelope[-1] = 2.5
+    result = simulate_population("rate", envelope, population_size=1, seed=1, heterogeneity=0.0)
+    assert result["silent_or_low_fraction"] == 1.0
 
 
 def test_neural_experiment_runs_through_the_integrated_runner(tmp_path: Path) -> None:

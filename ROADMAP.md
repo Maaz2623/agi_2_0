@@ -28,7 +28,7 @@ Milestones 2–13 remain as defined in `Agents.md`. They must not be advanced by
 
 **Status:** In progress.  
 **GPU need:** No; the current experiment is CPU-only.  
-**Current work:** E0002 compares rate, LIF, and Izhikevich population responses across eight held-out synthetic temporal stimulus families and sizes up to 100,000. The first exploratory sweep completed. A clean-revision rerun is pending because CPU sampling cadence needs correction before resource results can be interpreted.
+**Current work:** E0002 compares rate, LIF, and Izhikevich population responses across eight held-out synthetic temporal stimulus families and sizes up to 100,000. Two full sweeps completed; an audit corrected quiet-fraction and ISI metric definitions. The final metric-audited run is pending.
 
 ## Compute need by milestone
 

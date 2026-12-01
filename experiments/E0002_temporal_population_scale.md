@@ -1,7 +1,7 @@
 # Experiment E0002: Temporal response across population scale
 
 ## Status and metadata
-- Status: proposed; research review complete, implementation not yet run
+- Status: in progress; implementation and exploratory runs complete, final metric-audited sweep pending
 - Date: 2026-12-01
 - Code revision: to be recorded after implementation is committed
 - Owner: AGI-LAB 2.0
@@ -32,7 +32,7 @@
 - **Calibration:** constant input only; do not tune against evaluation families.
 - **Held-out synthetic input families:** step/pulse sequences; paired pulses with varied gaps; ramps; a low-to-high chirp; fast and slow correlated-noise drives; compound sequences joining distinct segments; shifted drive amplitude/noise. Use varied durations and randomized segment order where applicable.
 - **Controls:** same normalized reference-drive target and timestep; identical stimulus envelopes by seed; small fixed per-unit heterogeneity; no learning, labels, hand-coded answer rules, recurrent connectivity, or selection based on held-out outcomes.
-- **Metrics:** population rate and rate-distribution summaries; stimulus-to-rate correlation and lag; ISI coefficient of variation and burst-interval fraction for spiking units; silent/high-rate fractions; finite-state/numerical failure counts; wall time; neuron-step throughput; peak RSS and CPU sampling when available.
+- **Metrics:** population rate and rate-distribution summaries; stimulus-to-rate correlation and lag; mean per-neuron ISI coefficient of variation and pooled short-interval fraction for spiking units; time-averaged silent/high-rate fractions; finite-state/numerical failure counts; wall time; neuron-step throughput; peak RSS and CPU sampling when available.
 - **Scale protocol:** run every model, seed, stimulus family, and size. Stream per-step states and aggregate online rather than retaining a dense `neurons × time` tensor. Keep test outputs sliced by model, size, seed, stimulus family, and amplitude/noise shift.
 - **Success criteria:** all conditions produce complete records, state values remain finite, and failures are reported without dropping conditions. No model is declared superior from a single aggregate score; report costs and temporal-response slices together.
 
@@ -45,7 +45,7 @@
 
 ## Results
 
-No implementation or run has been completed. Do not treat the hypotheses or criteria above as results.
+The exploratory and first clean-revision runs completed, but their response summaries used a final-state quiet fraction for the rate unit and pooled ISI variability across neurons. Those summaries are retained only as development checks. The metric definitions are corrected in code; the final large sweep is pending and its results will supersede exploratory values.
 
 ## Interpretation, limitations, and next decision
 

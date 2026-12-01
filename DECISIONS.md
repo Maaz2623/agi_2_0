@@ -28,7 +28,7 @@ Record accepted decisions with evidence. Proposed choices below are not binding 
 - Status: accepted for Milestone 2 experiments only
 - Context: pure-Python per-neuron loops would make 10k–100k population sweeps needlessly slow; NumPy is already available on the development machine.
 - Decision: implement candidate neuron populations with NumPy and keep it in the optional `simulation` extra, separate from the runner's base dependencies. Avoid GPU/deep-learning frameworks for these experiments.
-- Evidence: 10k-unit component stress checks and an exploratory 23.184B neuron-step sweep completed locally; a committed clean-revision run is pending corrected CPU sampling.
+- Evidence: 10k-unit component stress checks and two full 23.184B neuron-step sweeps completed. The first clean run had zero numeric failures, then a metric audit corrected per-neuron ISI and time-averaged quiet-fraction summaries; final committed results are pending.
 - Trade-offs: CPU simulation is memory efficient but vectorized array operations are not event-driven or synapse-sparse yet; the first E0002 experiment excludes connectivity.
 - Date / owner: 2026-12-01 / project
 

@@ -74,7 +74,7 @@ def run_temporal_population(
                         "mean_rate_hz",
                         "response_correlation",
                         "response_lag_ms",
-                        "isi_cv",
+                        "isi_cv_mean",
                         "short_isi_fraction",
                         "silent_or_low_fraction",
                         "high_rate_fraction",
