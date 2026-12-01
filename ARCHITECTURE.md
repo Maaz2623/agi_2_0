@@ -2,7 +2,7 @@
 
 ## Status
 
-Milestone 1 runner implemented. Milestone 2's CPU candidate-unit simulator is under study; no learning architecture has been selected.
+Milestone 1 runner implemented. E0002 has characterized CPU rate, LIF, and Izhikevich populations in isolation; recurrent network dynamics remain under study and no learning architecture has been selected.
 
 ## Proposed project layout
 

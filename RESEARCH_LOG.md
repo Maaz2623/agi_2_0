@@ -20,8 +20,8 @@ No literature review or mechanism implementation has been completed in this work
 
 At what CPU and memory cost do simple rate and leaky integrate-and-fire units, versus a two-variable Izhikevich unit, maintain stable, distinct temporal responses across stimulus families not used for reference calibration? How does that comparison change as an independent population scales from 1,000 to 100,000 units?
 
-### Proposed experiment E0002
+### Experiment E0002 outcome
 
 Use a matched 10 Hz steady-drive reference to set each model's input scale, then freeze those settings. Compare a leaky rate unit, LIF unit, and regular-spiking Izhikevich unit over step/pulse, paired-pulse, ramp, chirp, fast/slow correlated-noise, compound-sequence, and shifted-amplitude inputs. Run three fixed seeds at 1k, 10k, 50k, and 100k independent units, using online summary statistics so activity traces are not stored for every unit and timestep. Report response rate, temporal tracking/lag, inter-spike variability where applicable, silent/high-rate fractions, finite-state checks, elapsed time, throughput, and peak RAM by model, stimulus slice, seed, and population size.
 
-The stimulus families after the reference calibration are held out from parameter selection. This measures robustness and temporal response to varied synthetic drives; it does not measure learning, task generalization, or language capability. Recurrent E/I signal propagation is a subsequent experiment, not folded into this first comparison.
+The stimulus families after the reference calibration were held out from parameter selection. The run completed 288 conditions and 23.184B neuron-steps in 446 seconds, with zero numerical failures and 47.3 MB peak process RSS. The rate, LIF, and Izhikevich population means were 7.75, 13.57, and 8.81 Hz across the full synthetic input distribution. This measures response robustness and temporal cost for independent populations; it does not measure learning, task generalization, or language capability. Recurrent E/I signal propagation remains the next experiment. Full results and interpretive limits are in [E0002](experiments/E0002_temporal_population_scale.md).

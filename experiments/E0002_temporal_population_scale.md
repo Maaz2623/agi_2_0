@@ -1,9 +1,9 @@
 # Experiment E0002: Temporal response across population scale
 
 ## Status and metadata
-- Status: in progress; implementation and exploratory runs complete, final metric-audited sweep pending
+- Status: complete (isolated-unit characterization; Milestone 2 remains in progress)
 - Date: 2026-12-01
-- Code revision: to be recorded after implementation is committed
+- Code revision: `5eaa36d3befc5a907c02621c171983d5b57b2c4c`
 - Owner: AGI-LAB 2.0
 
 ## Research question and hypothesis
@@ -39,14 +39,31 @@
 ## Reproduction
 
 - Python: 3.11+; CPU only; NumPy will be declared in the simulation extra.
-- Exact commands: to be recorded after implementation.
-- Hardware: current workstation has 8 logical CPUs and 15.79 GiB RAM total (6.54 GiB available at planning time); repeat availability check before the long run.
-- Configuration, code revision, package versions, commands, tests, and actual output: pending.
+- Exact command: `agi-lab run configs/neural_temporal_cpu.toml`
+- Hardware: Windows 11 workstation, Intel CPU, 8 logical CPUs, 15.79 GiB RAM; 4.00 GiB available at run start. CPU only.
+- Software: Python 3.13.4, NumPy 2.3.0, psutil 7.2.2, pytest 8.4.2, agi-lab 0.1.0.
+- The committed run record captures the command, configuration, code revision, environment, timings, resource metrics, and artifact hash.
 
 ## Results
 
-The exploratory and first clean-revision runs completed, but their response summaries used a final-state quiet fraction for the rate unit and pooled ISI variability across neurons. Those summaries are retained only as development checks. The metric definitions are corrected in code; the final large sweep is pending and its results will supersede exploratory values.
+Final metric-audited run: `runs/E0002_temporal_population_scale-20261201T062643-06821383/`.
+
+| Measure | Result |
+|---|---:|
+| Conditions | 288 / 288 completed |
+| Metric events | 3,072 |
+| Neuron-steps | 23,184,000,000 |
+| Numerical failures | 0 |
+| Wall time | 446.13 s |
+| Peak process RSS | 47,255,552 bytes |
+| Peak sampled CPU | 12.625% of total host capacity |
+
+Population sizes were 1k, 10k, 50k, and 100k; each model-size pair used three seeds and all eight stimulus families. Reference currents calibrated to 10 Hz were 1.0 (rate), 1.0075 (LIF), and 4.9872 (Izhikevich). This calibration applies only to the constant reference input.
+
+Across all slices, mean rates were 7.75 Hz (rate), 13.57 Hz (LIF), and 8.81 Hz (Izhikevich). Mean stimulus-response correlations were 0.906, 0.665, and 0.608 respectively. These aggregates are descriptive: the rate model's correlation is partly built into its low-pass response definition, so they do not establish model superiority. At 100k units, mean simulated 2-second input runtimes were 2.20 s, 4.71 s, and 6.05 s respectively. Mean per-neuron ISI CV for spiking models was 1.033 (LIF) and 0.544 (Izhikevich); it is not applicable to the rate model.
+
+Selected stimulus slices show response diversity: paired-pulse mean rates were 0.25/0/2.05 Hz and amplitude-shift rates were 13.25/34.18/12.68 Hz (rate/LIF/Izhikevich). Full per-condition results are in the JSONL artifact; use it for detailed slices rather than treating these selected summaries as a broad benchmark.
 
 ## Interpretation, limitations, and next decision
 
-This is a broad mechanism characterization at population scale, not an LLM-like generalization benchmark. Synthetic temporal signals do not substitute for natural sensory or language data. Population size alone does not make a network large-scale in connectivity: this experiment has no synapses. If the models remain stable and their temporal costs are measured, the next experiment will add sparse E/I connectivity and measure signal transmission, propagation failure, synchrony, and stability across network sizes before any plasticity is added.
+This is a broad synthetic temporal characterization at independent-population scale, not an LLM-like generalization benchmark. Synthetic temporal signals do not substitute for natural sensory or language data. Population size alone does not make a network large-scale in connectivity: this experiment has no synapses. The next experiment should add sparse E/I connectivity and measure signal transmission, propagation failure, synchrony, and stability across network sizes before any plasticity is added. **Compute:** no GPU was needed for this Milestone 2 experiment; the next planned network experiment also targets CPU first.

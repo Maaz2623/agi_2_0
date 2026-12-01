@@ -28,7 +28,9 @@ Milestones 2–13 remain as defined in `Agents.md`. They must not be advanced by
 
 **Status:** In progress.  
 **GPU need:** No; the current experiment is CPU-only.  
-**Current work:** E0002 compares rate, LIF, and Izhikevich population responses across eight held-out synthetic temporal stimulus families and sizes up to 100,000. Two full sweeps completed; an audit corrected quiet-fraction and ISI metric definitions. The final metric-audited run is pending.
+**Current work:** E0002 completed the isolated-unit comparison across eight held-out synthetic temporal stimulus families and sizes up to 100,000. It covered 288 conditions and 23.184B neuron-steps, with zero numerical failures; the measured CPU run took 446 seconds and peaked at 47.3 MB process RSS. This supports the isolated candidate-unit stability and cost characterization only. It provides no evidence of network propagation, learning, language behavior, or LLM-like generalization.
+
+**Next:** E0003 should test sparse recurrent excitatory/inhibitory signal propagation, synchrony, stability, and cost across CPU-feasible network scales and multiple seeds/drives. Milestone 2 remains in progress until temporal inputs propagate through a network and activity/stability/resource costs are documented. See the [E0002 record](experiments/E0002_temporal_population_scale.md).
 
 ## Compute need by milestone
 
