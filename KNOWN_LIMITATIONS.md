@@ -1,8 +1,9 @@
 # Known limitations
 
-- E0002 characterizes isolated rate, LIF, and Izhikevich populations on synthetic stimuli. It has no synaptic propagation or learning, so no neural learning mechanism or training dataset has been evaluated yet.
+- E0002/E0003 use synthetic drives and simplified rate, LIF, and Izhikevich units; E0003's sparse recurrent network is LIF only. No synaptic learning mechanism or training dataset has been evaluated yet.
 - The 100M parameter target is aspirational and has no demonstrated feasibility or capability claim.
 - The benchmark harness is task-agnostic infrastructure and has only synthetic unit fixtures; no scientific benchmark protocol or dataset is selected.
-- Milestone 2's first candidate-unit sweep uses synthetic drives and isolated populations; it does not test synaptic propagation, learning, language, or LLM-like generalization.
+- E0003's strongest coupling with weak inhibition produces very high population rates (up to 286 Hz downstream mean in a condition) and high synchrony; a useful operating region has not been established for learning.
+- Network topology is random and unstructured, synapses have fixed weights and no transmission delay, and stimuli are synthetic. These experiments do not test language or LLM-like generalization.
 - Scientific benchmarks and datasets are still unselected; the benchmark harness has only synthetic test fixtures.
 - Data sources, licenses, partitions, and contamination checks have not been selected.

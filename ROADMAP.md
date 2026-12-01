@@ -1,6 +1,6 @@
 # Roadmap
 
-Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestone 1 is evidence complete for CPU development. GPU needs are assessed per milestone below; Colab is the planned option if a later training workload demonstrates a need.
+Statuses: **Planning** means scoped but not implemented; **In progress** means work is underway; **Evidence complete** requires the stated exit evidence. Milestones 1 and 2 are evidence complete for CPU development. GPU needs are assessed per milestone below; Colab is the planned option if a later training workload demonstrates a need.
 
 ## Milestone 0 — Clean research project and governance
 
@@ -22,15 +22,15 @@ Planned work: configuration validation, seed control, run metadata, structured m
 
 ## Later milestones
 
-Milestones 2–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
+Milestones 3–13 remain as defined in `Agents.md`. They must not be advanced by assertion or by a narrow debugging result; each requires the charter's research workflow and exit evidence.
 
 ## Milestone 2 — Neural computation
 
-**Status:** In progress.  
-**GPU need:** No; the current experiment is CPU-only.  
-**Current work:** E0002 completed the isolated-unit comparison across eight held-out synthetic temporal stimulus families and sizes up to 100,000. It covered 288 conditions and 23.184B neuron-steps, with zero numerical failures; the measured CPU run took 446 seconds and peaked at 47.3 MB process RSS. This supports the isolated candidate-unit stability and cost characterization only. It provides no evidence of network propagation, learning, language behavior, or LLM-like generalization.
+**Status:** Evidence complete.
+**GPU need:** No; both experiments ran on CPU.
+**Evidence:** E0002 characterized rate, LIF, and Izhikevich candidate populations up to 100k units across eight temporal drives (288 conditions, 23.184B neuron-steps, zero numerical failures). E0003 then tested sparse recurrent E/I LIF networks through 50k cells and 1.6M directed edges (432 conditions, 8.784B neuron-steps, zero numerical failures). It demonstrated downstream signal propagation and measured activity, stability, synchrony proxy, CPU time, and RAM over multiple sizes, seeds, stimuli, coupling values, and inhibitory gains. Some strong-coupling/weak-inhibition conditions produced excessive rates above 100 Hz; this is documented as a stability-envelope limitation, not a success. See the [E0002 record](experiments/E0002_temporal_population_scale.md) and [E0003 record](experiments/E0003_sparse_ei_propagation.md).
 
-**Next:** E0003 should test sparse recurrent excitatory/inhibitory signal propagation, synchrony, stability, and cost across CPU-feasible network scales and multiple seeds/drives. Milestone 2 remains in progress until temporal inputs propagate through a network and activity/stability/resource costs are documented. See the [E0002 record](experiments/E0002_temporal_population_scale.md).
+**Next:** Milestone 3 begins with research on STDP and related local plasticity rules, followed by controlled CPU experiments and suitable baselines. No training GPU is needed for the initial experiments; compute will be reassessed if their measured workload requires it.
 
 ## Compute need by milestone
 
@@ -40,7 +40,7 @@ The active plan is CPU-only. These are workload expectations, not claims that ev
 |---|---|---|
 | 0 — Project and governance | No | Setup, documentation, and smoke run on the workstation. |
 | 1 — Experimental foundation | No | Runner, profiling, benchmarks, and large infrastructure tests run on CPU. |
-| 2 — Neural computation | No | Characterize CPU populations from 1k to 100k units and report resource limits by model and stimulus. |
+| 2 — Neural computation | No | Completed CPU population and recurrent-network tests from 1k to 100k units, reporting resource use and high-activity limits. |
 | 3 — Synaptic learning | No for initial work | Controlled learning-rule experiments on CPU; prioritize interpretable comparisons over large simulation size. |
 | 4 — Credit assignment | No for initial work | Small delayed-learning tasks on CPU. |
 | 5 — Representations | No for initial work | CPU-controlled representation tests and ablations. |

@@ -1,12 +1,12 @@
 # Research log
 
-No literature review or mechanism implementation has been completed in this workspace. This file records research only when sources, date, claims, limitations, and implications for an experiment are supplied.
+This file records research sources, claims, limitations, and implications for each experiment.
 
-## Open foundation questions
+## Open questions
 
-- Which Python packaging and configuration tools give a small, portable setup without making experiment records tool-specific?
-- What minimum metadata is sufficient to reproduce CPU and GPU runs across local and Colab environments?
-- How should the first neural-computation comparisons be bounded so that measured differences are interpretable?
+- Which operating ranges keep recurrent activity useful and finite when a local plasticity rule is added?
+- Which spike-based and non-spiking network alternatives should be compared under a matched learning budget?
+- How should E/I activity measures be validated against suitable network baselines before interpreting task-learning results?
 
 ## 2026-12-01 — Milestone 2: candidate neuron dynamics
 
@@ -24,4 +24,14 @@ At what CPU and memory cost do simple rate and leaky integrate-and-fire units, v
 
 Use a matched 10 Hz steady-drive reference to set each model's input scale, then freeze those settings. Compare a leaky rate unit, LIF unit, and regular-spiking Izhikevich unit over step/pulse, paired-pulse, ramp, chirp, fast/slow correlated-noise, compound-sequence, and shifted-amplitude inputs. Run three fixed seeds at 1k, 10k, 50k, and 100k independent units, using online summary statistics so activity traces are not stored for every unit and timestep. Report response rate, temporal tracking/lag, inter-spike variability where applicable, silent/high-rate fractions, finite-state checks, elapsed time, throughput, and peak RAM by model, stimulus slice, seed, and population size.
 
-The stimulus families after the reference calibration were held out from parameter selection. The run completed 288 conditions and 23.184B neuron-steps in 446 seconds, with zero numerical failures and 47.3 MB peak process RSS. The rate, LIF, and Izhikevich population means were 7.75, 13.57, and 8.81 Hz across the full synthetic input distribution. This measures response robustness and temporal cost for independent populations; it does not measure learning, task generalization, or language capability. Recurrent E/I signal propagation remains the next experiment. Full results and interpretive limits are in [E0002](experiments/E0002_temporal_population_scale.md).
+The stimulus families after the reference calibration were held out from parameter selection. The run completed 288 conditions and 23.184B neuron-steps in 446 seconds, with zero numerical failures and 47.3 MB peak process RSS. The rate, LIF, and Izhikevich population means were 7.75, 13.57, and 8.81 Hz across the full synthetic input distribution. This measures response robustness and temporal cost for independent populations; it does not measure learning, task generalization, or language capability. Full results and interpretive limits are in [E0002](experiments/E0002_temporal_population_scale.md).
+
+### Experiment E0003 — sparse recurrent E/I propagation
+
+Brunel's 2000 analysis derives and studies sparse excitatory/inhibitory LIF networks with synchronous and asynchronous regimes dependent on external drive, E/I balance, and synaptic timescales. E0003 implements a simplified finite CPU model rather than replicating that model's parameterization. [Brunel (2000), primary paper](https://web.njit.edu/~horacio/AdvancedCompNeuro/downloads/Brunel_JCompNeurosci-2000.pdf)
+
+The preregistered study varied population size (1k/10k/50k), four synthetic temporal input envelopes, four recurrent-coupling scales, three inhibitory gain multipliers, and three seeds with a matched fixed-outdegree random graph. Across 432 conditions and 8.784B neuron-steps, all states remained finite. The 50k network had 1.6M directed edges; the clean CPU run took 271.56 seconds and peaked at 52.6 MB process RSS.
+
+The disconnected control produced no downstream activity. At 50k cells and coupling 1.0, increasing inhibitory gain from 0.5 to 2 reduced mean downstream recruitment from 28.9% to 15.1% and downstream rate from 2.47 to 1.38 Hz. At coupling 2.0/gain 0.5, recruitment reached 71.6% and mean downstream rate 189 Hz; 27 of 432 conditions exceeded 100 Hz downstream mean, with a maximum of 286.44 Hz. All conditions avoided numeric failures, but this high-rate regime is an activity limitation, not validated physiological behavior. The normalized population-rate CV squared at coupling 1.0/gain 1.0 stayed near 3.64 across all three sizes, while rate and recruitment also remained similar across sizes in that regime.
+
+An exploratory run exposed that raw population-count Fano-like variance scales with population size. That metric was not used for the final analysis; it was replaced before the final committed run with squared CV of 10 ms population-rate bins and covered by a regression test. E0003 supports recurrent signal propagation and size-cost characterization on CPU. It does not test synaptic learning, semantic representations, or language generalization. Full protocol and run record are in [E0003](experiments/E0003_sparse_ei_propagation.md).

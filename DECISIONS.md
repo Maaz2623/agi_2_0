@@ -28,8 +28,16 @@ Record accepted decisions with evidence. Proposed choices below are not binding 
 - Status: accepted for Milestone 2 experiments only
 - Context: pure-Python per-neuron loops would make 10k–100k population sweeps needlessly slow; NumPy is already available on the development machine.
 - Decision: implement candidate neuron populations with NumPy and keep it in the optional `simulation` extra, separate from the runner's base dependencies. Avoid GPU/deep-learning frameworks for these experiments.
-- Evidence: 10k-unit component stress checks and the final committed 23.184B neuron-step sweep completed with zero numeric failures. The audit corrected per-neuron ISI and time-averaged quiet-fraction summaries. See [E0002](experiments/E0002_temporal_population_scale.md) and its machine-readable run record.
-- Trade-offs: CPU simulation is memory efficient but vectorized array operations are not event-driven or synapse-sparse yet; the first E0002 experiment excludes connectivity.
+- Evidence: 10k-unit component stress checks; E0002's final committed 23.184B neuron-step isolated-population sweep; and E0003's 8.784B neuron-step sparse recurrent network sweep through 50k units all completed with zero numeric failures. See [E0002](experiments/E0002_temporal_population_scale.md), [E0003](experiments/E0003_sparse_ei_propagation.md), and their machine-readable records.
+- Trade-offs: NumPy vectorization makes independent populations efficient; sparse recurrent delivery still incurs event-update cost and its random graph has no learned structure. These are experiment implementations, not the selected final architecture.
+- Date / owner: 2026-12-01 / project
+
+### D-004 — Keep recurrent E/I balance as an experimental variable
+- Status: accepted for experiment design; no fixed network architecture selected
+- Context: a single excitatory/inhibitory setting would conceal strong activity-regime changes and could mistake excessive synchronous firing for useful propagation.
+- Decision: compare explicit coupling and inhibition conditions against a disconnected control; do not adopt E0003's weights as project defaults.
+- Evidence: E0003 found reproducible propagation at moderate coupling, while strong coupling with weak inhibition produced mean downstream rates up to 286 Hz. See [E0003](experiments/E0003_sparse_ei_propagation.md).
+- Trade-offs: crossing conditions increases runtime; a random unstructured fixed-outdegree graph remains a simplified test topology.
 - Date / owner: 2026-12-01 / project
 
 ## Decision record template

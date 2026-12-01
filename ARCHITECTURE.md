@@ -2,7 +2,7 @@
 
 ## Status
 
-Milestone 1 runner implemented. E0002 has characterized CPU rate, LIF, and Izhikevich populations in isolation; recurrent network dynamics remain under study and no learning architecture has been selected.
+Milestones 1 and 2 are evidence complete. E0002 characterized rate, LIF, and Izhikevich populations; E0003 adds a sparse fixed-outdegree recurrent E/I LIF simulator and CPU-scale experiment. No synaptic learning architecture has been selected.
 
 ## Proposed project layout
 
@@ -13,7 +13,7 @@ src/agi_lab/
   runtime/      seeding, environment capture, resource profiling
   metrics/      metric definitions and structured event output
   benchmark.py  task-agnostic result aggregation and record writer
-  neural/       future neural computation components (Milestone 2+)
+  neural/       candidate units, stimuli, sparse network simulator, and experiment functions
 configs/        versioned experiment configurations
 experiments/    plans and records, one folder per experiment
 tests/          focused unit/component/integration checks
