@@ -46,6 +46,8 @@ E0008 completed the preregistered 105-condition online-spiking sweep over 10k/50
 **Exit criteria:** The system learns from delayed outcomes on controlled tasks, and credit-assignment efficiency, stability, and scaling behavior are compared across methods.
 **First study:** E0009 asks whether context-RPE improves local eligibility with delayed outcomes and distractor activity; its random map is hidden. Following balanced random projections and a synaptic-population readout, a five-development-seed 10k validation completed 90/90 conditions (560.22 s, 10.44B neuron-steps, 47.1 MB peak RSS, zero numerical failures). Context-RPE accuracy averaged 0.384/0.336/0.300 at 0/250/1,000 ms, versus raw reward 0.361/0.338/0.295; REINFORCE and table were 0.975–1.000. Hypotheses 1, 3, and 4 are not supported in development; hypothesis 2 is supported at 10k only. The preregistered confirmation covers 10k/50k/100k and five reserved seeds. E0009 tests one pending outcome, not overlapping reward queues; further studies are needed for broader M4 coverage.
 
+**Complementary study:** E0010 is drafted to test fixed random feedback, global reward-time error, local event eligibility, and a hybrid method on a random nonlinear prediction task with overlapping outcomes. It will compare 10k–100k hidden populations against exact-feedback learning. Implementation and results are pending.
+
 ## Compute need by milestone
 
 CPU is the required and validated path. GPU/Colab will be considered only if an experiment's measured CPU runtime or memory blocks the planned work.
