@@ -1,0 +1,31 @@
+experiment_id = "E0006_delayed_reward_eligibility"
+hypothesis = "Reward-modulated STDP with one-second eligibility traces learns the randomized sequence cycle under reward delays through one second and outperforms immediate pair-STDP and symmetric Hebbian controls across large CPU networks."
+callable = "agi_lab.neural.reward_eligibility_experiment:run_delayed_reward_eligibility"
+seed = 601
+output_root = "runs"
+
+[parameters]
+population_sizes = [10000, 50000, 100000]
+seeds = [601, 701, 809, 907, 1009]
+rules = ["pair_stdp", "symmetric_hebb", "no_learning", "reward_mod_eligibility"]
+reward_delays_ms = [0.0, 250.0, 1000.0, 2000.0]
+out_degree = 32
+event_group_fraction_of_excitatory = 0.05
+training_repetitions = 50
+training_lags_ms = [5.0, 15.0, 25.0]
+pair_learning_rate = 0.01
+pair_tau_ms = 20.0
+eligibility_tau_ms = 1000.0
+reward_learning_rate = 1.0
+initial_weight = 0.35
+weight_min = 0.05
+weight_max = 0.70
+excitatory_weight = 0.35
+inhibitory_weight = 1.4
+inhibitory_gain = 1.0
+coupling_scale = 1.0
+input_current = 6.0
+cue_duration_ms = 40
+recall_duration_ms = 100
+readout_start_ms = 40
+dt_ms = 1.0

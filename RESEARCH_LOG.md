@@ -16,6 +16,14 @@ This supports network learning on the defined synthetic sequence task, not super
 
 **Open question:** Can reward-modulated STDP with eligibility traces learn under delayed feedback, and can homeostatic mechanisms improve retention/stability under larger and more varied interference? Compare those mechanisms at matched CPU scale and event budgets before closing Milestone 3.
 
+## E0006 research basis — delayed reward and synaptic eligibility
+
+Pair-STDP leaves a local timing-dependent eligibility signal, while a later global reward gates whether that trace changes synaptic strength. Izhikevich's 2007 model uses a slowly decaying synaptic tag to link millisecond spike timing to reward delivered seconds later; this is a theoretical model, not proof that one time constant works generally. [Izhikevich (2007), primary paper](https://www.izhikevich.org/publications/dastdp.pdf)
+
+Florian (2007) analytically derives reward-modulated STDP rules, including a version with a decaying synapse-specific eligibility trace. [Primary study](https://pubmed.ncbi.nlm.nih.gov/17444757/) Frémaux, Sprekeler, and Gerstner (2010) analyze functional requirements for reward-modulated STDP and show why reward prediction/error structure matters for behavioral learning. E0006 therefore supplies explicit balanced positive and negative reward outcomes and does not claim reward prediction is learned. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6634722/)
+
+E0006 preregisters a one-second trace constant and reward delays of 0, 250, 1,000, and 2,000 ms on the E0005 recurrent task. It tests how trace decay changes retrieval; implementation and results are pending.
+
 ## Open questions
 
 - Which operating ranges keep recurrent activity useful and finite when a local plasticity rule is added?

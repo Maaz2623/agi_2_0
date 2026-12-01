@@ -36,7 +36,7 @@ Milestones 4–13 remain as defined in `Agents.md`. They must not be advanced by
 
 **Status:** In progress.
 **Evidence to date:** E0004 completed 243 independent-synapse conditions through 100k synapses with zero numeric failures; it supports synthetic order separation but not held-out timing generalization. E0005 completed 45 recurrent-network conditions at 10k/50k/100k cells across five seeds and three rules, totaling 2.88B neuron-steps with zero numerical failures. Pair-STDP scored 1.00 successor accuracy at every scale and after the tested reverse-cycle interference, exceeding both neural controls. The transition-frequency table also scored 1.00. Activity stayed finite and moderate, and pair-STDP weights did not saturate. This is evidence of learning on one synthetic task, not language capability or a selected architecture.
-**Next:** Continue Milestone 3 by comparing reward-modulated STDP with eligibility traces, homeostasis, and longer/more varied interference under matched scale and data budgets. The milestone remains in progress until the broader mechanism interactions and retention claims are tested.
+**Next:** Run preregistered E0006, comparing reward-modulated STDP with eligibility traces across delayed rewards under matched scale and data budgets. Then test homeostatic stabilization and more varied interference. Milestone 3 remains in progress until broader mechanism interactions and retention claims are tested.
 
 ## Compute need by milestone
 
