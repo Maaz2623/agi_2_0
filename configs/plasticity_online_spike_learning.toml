@@ -1,0 +1,36 @@
+experiment_id = "E0008_online_spike_learning"
+hypothesis = "Plasticity driven by simulated pre/post spikes will improve held-out successor prediction on a seed-randomized transition stream over an untrained recurrent network, while scaling and adaptive-threshold variants change stability costs; delayed reward eligibility will remain useful at a 1-second delay."
+callable = "agi_lab.neural.online_spike_experiment:run_online_spike_learning"
+seed = 2701
+output_root = "runs"
+
+[parameters]
+population_sizes = [10000, 50000, 100000]
+seeds = [2101, 2203, 2309, 2411, 2503]
+rules = ["no_learning", "symmetric_hebb", "online_pair_stdp", "online_stdp_scaling", "online_stdp_adaptive_threshold", "online_reward_eligibility"]
+reward_delays_ms = [0.0, 1000.0]
+vocabulary_size = 8
+event_group_fraction_of_excitatory = 0.04
+training_examples = 128
+test_examples = 128
+token_duration_ms = 12
+readout_duration_ms = 12
+input_current = 12.0
+out_degree = 32
+pair_learning_rate = 0.005
+pair_tau_ms = 20.0
+eligibility_tau_ms = 1000.0
+reward_learning_rate = 1.0
+weight_min = 0.05
+weight_max = 0.70
+initial_weight = 0.35
+scaling_time_constant_episodes = 20.0
+threshold_target_rate_hz = 5.0
+threshold_adaptation_rate = 0.0005
+threshold_min = 0.8
+threshold_max = 2.0
+excitatory_weight = 0.7
+inhibitory_weight = 1.4
+inhibitory_gain = 0.5
+coupling_scale = 1.0
+dt_ms = 1.0
