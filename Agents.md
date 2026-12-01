@@ -63,6 +63,8 @@ Clearly distinguish demonstrated results, preliminary results, theoretical propo
 6.  **Measure costs as well as quality.** Track parameter count, data usage, training time, inference latency, throughput, peak memory, and compute requirements.
     
 7.  **Keep experiments reproducible.** Use explicit configurations, seeds, versioned data manifests, deterministic behavior where practical, and machine-readable result records.
+
+8.  **Use large-scale CPU experiments where feasible.** Scientific experiments should cover broad conditions, multiple seeds, and the largest sizes supported by measured local resources. Small component tests remain appropriate for debugging and correctness, but do not count as milestone evidence by themselves. Scale upward incrementally and record resource-limited exclusions.
     
 
 ## Target model
@@ -85,7 +87,7 @@ Establish:
     
 -   Python packaging and dependency management.
     
--   A documented CPU development path and a portable GPU/Colab path.
+    -   A documented CPU development path; add GPU/Colab support only if measured CPU workload requires it.
     
 -   Data storage conventions, license tracking, and privacy rules.
     
@@ -98,7 +100,7 @@ Establish:
 
 ### Milestone 1 — Experimental foundation
 
-Build the experiment runner, configuration system, seed management, structured logging, metrics, independent component tests, benchmark harness, and CPU/RAM/GPU profiling.
+Build the experiment runner, configuration system, seed management, structured logging, metrics, independent component tests, benchmark harness, and CPU/RAM profiling. GPU profiling and execution are deferred unless measured CPU workloads require them.
 
 Every run should record:
 
@@ -115,7 +117,7 @@ Every run should record:
 -   Baseline and comparison details.
     
 
-**Exit criteria:** Experiments can be reproduced; results are recorded automatically; components can be tested independently; local and GPU execution are supported.
+**Exit criteria:** Experiments can be reproduced on CPU; results are recorded automatically; components can be tested independently; CPU/RAM costs are measured. GPU execution is deferred until measured workloads require it.
 
 ### Milestone 2 — Neural computation
 

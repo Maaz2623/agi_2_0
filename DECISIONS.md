@@ -5,24 +5,24 @@ Record accepted decisions with evidence. Proposed choices below are not binding 
 ## Pending
 
 - CI and supported CPU environments.
-- Portable GPU/Colab execution, seeding, environment capture, and profiling approach required to close Milestones 0–1.
+- Reassess GPU/Colab execution only if measured CPU runtime or memory becomes a practical blocker.
 
 ## Accepted
 
 ### D-001 — Standard-library runtime, TOML configs, JSON records
 - Status: accepted for the experiment foundation
 - Context and alternatives: infrastructure should start quickly on CPU and not force a model framework or configuration dependency. YAML and third-party schema packages were considered but would add required installs before the runner works.
-- Decision: Python 3.11+; TOML via `tomllib`; JSON run records and JSONL metric events; pytest as a development extra; psutil as an optional CPU/RAM profiling extra. CPU is the validated path. No GPU or model framework is installed; GPU execution remains a charter requirement, not a completed capability.
+- Decision: Python 3.11+; TOML via `tomllib`; JSON run records and JSONL metric events; pytest as a development extra; psutil as an optional CPU/RAM profiling extra. CPU is the required validated path. No GPU or model framework is installed; GPU is deferred unless measured CPU resource limits require it.
 - Evidence: source-tree smoke execution and eight component/integration/scale checks (recorded in E0001). This supports the runner boundary and local behavior, not comparative packaging quality.
 - Trade-offs: process profiling requires the optional psutil package; clean editable install requires build tooling and network access if it is not cached.
 - Date / owner: 2026-12-01 / project
 
-### D-002 — CPU as the validated development baseline
-- Status: revised; GPU path remains open
-- Context: the local development machine has no GPU, while the project charter requires a portable GPU/Colab path and GPU execution support in Milestone 1.
-- Decision: keep CPU as the default and currently validated path. Do not exclude GPU support from project scope; first select and implement an optional GPU backend/runtime, then verify run records and resource measurements before marking Milestones 0–1 complete.
-- Evidence: CPU experiments E0001–E0004 ran locally; no GPU experiment has been recorded.
-- Trade-offs: the GPU backend adds optional dependencies and must not burden CPU setup. Until implemented, GPU capability is unavailable and larger workloads remain unassessed.
+### D-002 — CPU-first execution; GPU only when measured need warrants it
+- Status: accepted per user direction
+- Context: the project can advance its research foundation with CPU experiments; longer runtimes are acceptable while CPU memory and runtime remain workable.
+- Decision: keep CPU as the required and validated execution path. Run broad, multi-seed, large-scale experiments up to measured local resource limits. Add GPU/Colab only if an actual workload exceeds an agreed practical runtime or memory budget.
+- Evidence: E0002 completed 23.184B neuron-steps; E0003 completed 8.784B neuron-steps through 50k recurrent cells; E0004 completed 1.798B synapse presentations. These establish useful CPU capacity, not a universal scaling ceiling.
+- Trade-offs: larger sweeps may take longer; each experiment must report actual runtime and memory so future compute choices use evidence.
 - Date / owner: 2026-12-01 / project
 
 ### D-003 — NumPy for vectorized CPU population experiments

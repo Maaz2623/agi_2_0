@@ -8,7 +8,7 @@ Bi and Poo (1998) measured timing-dependent potentiation and depression in cultu
 
 E0004's recorded run completed 243 conditions with zero non-finite weights. Pair-STDP separated assigned synthetic order groups, while symmetric Hebbian and no-learning controls stayed near chance. However, the low-noise pair-STDP weights saturated at both bounds and the scalar held-out timing metric did not separately measure response at each held-out interval. Treat the result as preliminary local component evidence; it does not establish interval generalization, network learning, or retention. Details and aggregate slices are in [E0004](experiments/E0004_pair_stdp_order_learning.md).
 
-**Open question:** Can local pair-STDP produce a cue-retrievable recurrent association that survives a delay and interference, at stable activity levels, compared with matched no-learning and order-insensitive controls? E0005 is preregistered as a draft in [its record](experiments/E0005_recurrent_temporal_association.md); it has not been implemented or run. The split and outcome protocol must be frozen before implementation/evaluation.
+**Open question:** Can local pair-STDP produce cue-retrievable directed sequence transitions that resist reversed-cycle interference at stable activity levels compared with matched no-learning, order-insensitive, and transition-frequency baselines? E0005 is preregistered in [its record](experiments/E0005_recurrent_temporal_association.md) for 10k/50k/100k cells and five seeds; it has not yet been implemented or run.
 
 ## Open questions
 
